@@ -615,7 +615,7 @@ async function boot(){if(!S.t){R();if(VQ)verify();return}$('#app').innerHTML=SKE
 const TOUR=[
 ['أهلًا بك 👋','هذه منصة لينة فارمز للتدريب والتطوير. هنا تعرف الدورات المناسبة لوظيفتك ومواعيدها وعروضها التدريبية.'],
 ['الدورات والكالندر','من «الدورات» تفتح أي دورة لوظيفتك، ومن «الكالندر» تعرف مواعيد كل دورة في خطة 2027.'],
-['الدليل والعروض','من «الدليل» تعرف وصف وظيفتك ومسارك والدورات المطلوبة، ومن «العروض» تفتح برزنتيشن أي دورة.'],
+['الدليل الوظيفي','من «الدليل» تعرف وصف وظيفتك ومسارك الوظيفي والدورات المطلوبة لكل وظيفة.'],
 ['رقمك السري','من زر «الرقم السري» أعلى الصفحة يمكنك تغييره في أي وقت. حافظ عليه ولا تشاركه مع أحد.']
 ];
 function tourKey(){return'lf_tour_'+(S.u?S.u.code:'')}
@@ -681,7 +681,7 @@ async function logout(){try{await rpc('app_logout',{p_token:S.t})}catch(e){}stok
 async function verify(){const n=$('#vn').value.trim();if(!n)return;try{const r=await rpc('app_verify_cert',{p_no:n});$('#vr').innerHTML=r.found?`<b class="ok">شهادة صحيحة:</b> ${E(r.name)}، ${E(r.course)}، ${r.score}%، ${r.date}`:'<b class="er">رقم الشهادة غير موجود</b>'}catch(e){$('#vr').textContent='تعذر الاتصال'}}
 const loginH=()=>`<div class="lgx"><div class="brand"><img src="${MARK}" alt="شعار Linah Farms"><b>Linah Farms</b></div><div class="tagline"><small>LINAH FARMS · LEARNING</small><h1>نتعلم اليوم<br>لنصنع جودة الغد</h1><p>منصة لينة فارمز للتدريب والتطوير</p></div><div class="lg"><div class="card"><label for="code">كود الموظف</label><input id="code" placeholder="أدخل كودك الوظيفي" autocomplete="username" onkeydown="event.key=='Enter'&&$('#pin').focus()"><label for="pin">الرقم السري</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" onkeydown="event.key=='Enter'&&login()"><button class="b" id="lb" onclick="login()">تسجيل الدخول</button><p class="m">أول مرة؟ الرقم السري المبدئي يسلّمه لك المشرف.</p></div><details class="card vf" ${VQ?'open':''}><summary>التحقق من شهادة</summary><label for="vn">رقم الشهادة</label><input id="vn" placeholder="LF-2026-0001" value="${E(VQ)}"><button class="b o" onclick="verify()">تحقق</button><p id="vr"></p></details></div><p class="story">منذ عام 1997 تزرع لينة فارمز الصحراء في الواحات البحرية لتنتج تمور مجدول عالية الجودة، وبفريقنا نواصل الرحلة من الزراعة إلى التعبئة والتصدير.</p></div>`;
 const head=()=>`<header><span class="lp"><img src="${LOCKUP}" alt="Linah Farms" height="34" style="display:block"></span><b>منصة التدريب</b><button class="ib" onclick="showNotifs()" aria-label="الإشعارات" style="position:relative">${ICO.tips}${nCount()?`<span class="bgd">${nCount()}</span>`:''}</button><button class="ib" onclick="setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark')" aria-label="المظهر">${ICO.moon}</button><button class="ib" onclick="pinF()" aria-label="الرقم السري">${ICO.key}</button><button class="ib" onclick="logout()" aria-label="خروج">${ICO.logout}</button></header>`;
-function empPageH(){return ({home:homeH,courses:coursesH,news:newsPageH,tips:tipsH,profile:profileH,cal:calH,guide:guideH,lib:libH,about:aboutH}[S.etab||'courses'])()}
+function empPageH(){return ({home:homeH,courses:coursesH,news:newsPageH,tips:tipsH,profile:profileH,cal:calH,guide:guideH,about:aboutH}[S.etab||'courses'])()}
 function newsH(){return ''}
  function newsForm(){form('نشر خبر جديد',[['title','العنوان','text'],['body','النص','area'],['img','صورة (اختياري)','img']],{title:'',body:'',img:''},
 async x=>{let img=x.img;if(img){img=await shrinkImg(img)}const r=await rpc('app_add_news',{p_token:S.t,p_title:x.title,p_body:x.body,p_image:img||null});return r.ok?0:'تعذر النشر'})}
@@ -699,7 +699,7 @@ function homeH(){
   ${nx?`<h3 class="section-title">تابع تعلمك</h3>${courseCard(nx[0],nx[1])}<button class="b o" style="width:100%" onclick="goEmpTab('courses')">عرض كل دوراتي (${a.length})</button>`:''}
   ${homeNewsH()}`;
 }
-function goEmpTab(tab){if(!['courses','cal','guide','lib','profile','news','about'].includes(tab))tab='courses';S.c=null;S.ex=null;S.etab=tab;try{R();window.scrollTo(0,0)}catch(e){console.error('Navigation error',e);toast('تعذر فتح الصفحة، حدّث التطبيق وحاول مرة أخرى')}return false}
+function goEmpTab(tab){if(!['courses','cal','guide','profile','news','about'].includes(tab))tab='courses';S.c=null;S.ex=null;S.etab=tab;try{R();window.scrollTo(0,0)}catch(e){console.error('Navigation error',e);toast('تعذر فتح الصفحة، حدّث التطبيق وحاول مرة أخرى')}return false}
 function openC(id){S.c=id;S.ex=null;try{const seen=JSON.parse(localStorage.getItem(seenKey())||'{}');seen[id]=1;localStorage.setItem(seenKey(),JSON.stringify(seen))}catch(e){}R();scrollTo(0,0)}
 function courseH(){const c=(db.all||db.c).find(x=>x.id==S.c),u=S.u,p=P(u.code,c.id),all=p.d.length>=c.l.length,best=p.at.length?Math.max(...p.at.map(a=>a.s)):0;
 return`<button class="b s o" onclick="S.c=null;S.ex=null;R()">رجوع</button><section class="card"><h2>${E(c.t)}</h2><p>${E(introOf(c))}</p>${c.obj?`<h4>أهداف الدورة</h4><ul>${c.obj.split('\n').filter(Boolean).map(x=>`<li>${E(x)}</li>`).join('')}</ul>`:''}<div class="bar"><i style="width:${pc(u.code,c)}%"></i></div><p class="m">نسبة الإتمام ${pc(u.code,c)}%${p.ok?'، تم اجتياز الدورة':''}</p></section>
@@ -815,7 +815,7 @@ function del(k,id,label){confirmBox(`هل تريد حذف "${label||id}"؟ لا 
 async function delReal(k,id){
 try{const r=k=='u'?await rpc('app_delete_employee',{p_token:S.t,p_code:id}):await rpc('app_delete_course',{p_token:S.t,p_course:id});
 if(!r.ok)return toast(r.error=='self'?'لا يمكنك حذف حسابك':r.error=='last_admin'?'لا يمكن حذف آخر Admin':'تعذر الحذف');await load();R();toast('تم الحذف')}catch(e){toast('تعذر الحذف')}}
-function adminH(){const T=S.u.role=='Trainer'?[['rep','التقارير'],['crs','الدورات'],['cal','الكالندر'],['guide','الدليل'],['lib','العروض'],['post','المنشورات']]:[['rep','التقارير'],['emp','العاملون'],['crs','الدورات'],['cal','الكالندر'],['guide','الدليل'],['lib','العروض'],['fbk','الملاحظات'],['post','المنشورات'],...(S.u.role=='Admin'?[['sec','الأمان']]:[])];if(!T.some(t=>t[0]==S.tab))S.tab=T[0][0];
+function adminH(){const T=S.u.role=='Trainer'?[['rep','التقارير'],['crs','الدورات'],['cal','الكالندر'],['guide','الدليل'],['post','المنشورات']]:[['rep','التقارير'],['emp','العاملون'],['crs','الدورات'],['cal','الكالندر'],['guide','الدليل'],['fbk','الملاحظات'],['post','المنشورات'],...(S.u.role=='Admin'?[['sec','الأمان']]:[])];if(!T.some(t=>t[0]==S.tab))S.tab=T[0][0];
 return (S.tab=='mine'?'':`<p class="mine-note">${E(S.u.name)} · ${S.u.role}</p>`)+({mine:coursesH,rep:repH,emp:empH,crs:crsH,cer:cerH,fbk:fbkH,att:attH,sec:secH,post:postAdmH,news:newsH,tips:tipsH,cal:calH,guide:guideH,lib:libH}[S.tab])()}
 let NAV_PREV=0,NAV_INPOP=false;
 function navSync(){const now=(S.c?1:0)+(S.m?1:0);if(NAV_INPOP){NAV_PREV=now;return}if(now>NAV_PREV)history.pushState({d:now},'');NAV_PREV=now}
@@ -832,12 +832,11 @@ function bottomNav(){
       {id:'courses', icon:'📚', label:'الدورات', tab:'etab'},
       {id:'cal', icon:'📅', label:'الكالندر', tab:'etab'},
       {id:'guide', icon:'🧭', label:'الدليل', tab:'etab'},
-      {id:'lib', icon:'📑', label:'العروض', tab:'etab'},
       {id:'profile', icon:'👤', label:'ملفي', tab:'etab'}
     ];
   } else {
-    const T = S.u.role=='Trainer' ? [['rep','📊','التقارير'],['crs','📚','الدورات'],['cal','📅','الكالندر'],['guide','🧭','الدليل'],['lib','📑','العروض'],['post','📢','المنشورات']] 
-      : [['rep','📊','التقارير'],['emp','👥','العاملون'],['crs','📚','الدورات'],['cal','📅','الكالندر'],['guide','🧭','الدليل'],['lib','📑','العروض'],['fbk','💬','الملاحظات'],['post','📢','المنشورات']];
+    const T = S.u.role=='Trainer' ? [['rep','📊','التقارير'],['crs','📚','الدورات'],['cal','📅','الكالندر'],['guide','🧭','الدليل'],['post','📢','المنشورات']] 
+      : [['rep','📊','التقارير'],['emp','👥','العاملون'],['crs','📚','الدورات'],['cal','📅','الكالندر'],['guide','🧭','الدليل'],['fbk','💬','الملاحظات'],['post','📢','المنشورات']];
     if(S.u.role=='Admin') T.push(['sec','🔒','الأمان']);
     items = T.map(([id,icon,label])=>({id, icon, label, tab:'tab'}));
     items.push({id:'logout', icon:'🚪', label:'خروج', action:'logout'});
@@ -1064,7 +1063,7 @@ function calH(){lFetch();if(!LCAL)return lHero('كالندر التدريب','خ
  return lHero('كالندر التدريب','خطة التدريب يناير – يونيو 2027 · '+LCAL.sessions.length+' جلسة تدريبية')+
  (next?`<div class="lx-next"><div class="lx-date"><b>${lDate(next.d).d}</b><small>${lDate(next.d).m}</small></div><div><small>أقرب دورة</small><b>${E(next.t)}</b><span>${E(next.days)} · ${E(next.tm||'')}</span></div></div>`:'')+
  `<div class="lx-chips">${['',...LMON].map(m=>`<button class="${mo==m?'on':''}" onclick="S.lmo='${m}';R()">${m||'كل الشهور'}<i>${LCAL.sessions.filter(x=>!m||x.mo==m).length}</i></button>`).join('')}</div>`+
- (list.map(x=>{const dt=lDate(x.d),lb=libOf(x.t);return `<article class="lx-ses"><div class="lx-date"><b>${dt.d}</b><small>${dt.m}</small></div><div class="lx-body"><h4>${E(x.t)}</h4><div class="lx-tags">${x.lv&&x.lv!='—'?`<span>${E(x.lv)}</span>`:''}<span>${x.n} ${x.n>2?'أيام':x.n==2?'يومان':'يوم'}</span>${x.nt?`<span class="gold">${E(x.nt)}</span>`:''}</div><p>📅 ${E(x.days)} &nbsp;·&nbsp; 🕙 ${E(x.tm||'')}</p><p class="m">👥 ${E(x.aud||'')}</p>${lb?`<button class="lx-link" onclick="openLib('${lb.k}')">عرض البرزنتيشن</button>`:''}</div></article>`}).join('')||'<div class="card"><p class="m">لا توجد جلسات في هذا الشهر.</p></div>')}
+ (list.map(x=>{const dt=lDate(x.d),lb=libOf(x.t);return `<article class="lx-ses"><div class="lx-date"><b>${dt.d}</b><small>${dt.m}</small></div><div class="lx-body"><h4>${E(x.t)}</h4><div class="lx-tags">${x.lv&&x.lv!='—'?`<span>${E(x.lv)}</span>`:''}<span>${x.n} ${x.n>2?'أيام':x.n==2?'يومان':'يوم'}</span>${x.nt?`<span class="gold">${E(x.nt)}</span>`:''}</div><p>📅 ${E(x.days)} &nbsp;·&nbsp; 🕙 ${E(x.tm||'')}</p><p class="m">👥 ${E(x.aud||'')}</p></div></article>`}).join('')||'<div class="card"><p class="m">لا توجد جلسات في هذا الشهر.</p></div>')}
 
 /* ---------- الدليل الوظيفي ---------- */
 function guideH(){lFetch();if(!LGUIDE)return lHero('الدليل الوظيفي','الإدارات والوظائف والمسارات')+lLoad();
@@ -1080,7 +1079,7 @@ function guideH(){lFetch();if(!LGUIDE)return lHero('الدليل الوظيفي'
  <div class="lx-path"><span class="cur">${E(j.t)}</span>${j.nx&&!/أعلى منصب/.test(j.nx)?`<i>←</i><span>${E(j.nx)}</span>`:'<i>■</i><span class="end">أعلى منصب</span>'}</div>
  ${j.rp?`<p><b>يتبع مباشرة لـ:</b> ${E(j.rp)}</p>`:''}
  ${j.ds.length?`<h5>المهام الوظيفية</h5><ul>${j.ds.map(x=>`<li>${E(x)}</li>`).join('')}</ul>`:''}
- ${j.tc.length?`<h5>الدورات الفنية</h5><div class="lx-cl">${j.tc.map(x=>{const lb=libOf(x);return `<span${lb?` onclick="openLib('${lb.k}')" class="has"`:''}>${E(x)}</span>`}).join('')}</div>`:''}
+ ${j.tc.length?`<h5>الدورات الفنية</h5><div class="lx-cl">${j.tc.map(x=>`<span>${E(x)}</span>`).join('')}</div>`:''}
  ${j.sc.length?`<h5>دورات المهارات الشخصية</h5><div class="lx-cl soft">${j.sc.map(x=>`<span>${E(x)}</span>`).join('')}</div>`:''}
  ${j.nt.length?`<p class="m">${E(j.nt.join(' · '))}</p>`:''}</div>`:''}</article>`}).join('')}
 
@@ -1091,7 +1090,7 @@ function openLib(k){const x=LIB.find(y=>y.k==k);if(!x)return;S.m=`<div class="mo
 
 /* ---------- داخل صفحة الدورة ---------- */
 function liteCourseH(c){const lb=libOf(c.t);const ss=(LCAL&&LCAL.sessions||[]).filter(x=>x.t==c.t||c.t.includes(x.t)||x.t.includes(c.t));lFetch();
- return `${lb?`<h3>البرزنتيشن</h3><div class="card lx-inc"><div><b>${E(lb.t)}</b><p class="m">${E(lb.d)}</p></div><button class="b" onclick="openLib('${lb.k}')">عرض</button></div>`:''}
+ return `
  ${ss.length?`<h3>مواعيد الدورة</h3>${ss.map(x=>`<div class="card lx-inc"><div><b>${E(x.days)}</b><p class="m">${E(x.lv&&x.lv!='—'?x.lv+' · ':'')}${E(x.tm||'')}${x.nt?' · '+E(x.nt):''}</p></div></div>`).join('')}`:''}`}
 
 /* ---------- اعرف لينة (من دليل الموظف الجديد) ---------- */
@@ -1111,8 +1110,7 @@ function aboutH(){return `<button class="b s o" onclick="goEmpTab('courses')">ر
 <h3 class="section-title">رحلتك في أول شهر</h3>
 <div class="ab-on">${AB_ON.map(([a,d],i)=>`<div><i>${i+1}</i><div><b>${a}</b><p class="m">${d}</p></div></div>`).join('')}</div>
 <h3 class="section-title">من مواقعنا</h3>
-<div class="ab-al">${[1,2,3,4].map(i=>`<img src="img/al${i}.jpg" alt="من مواقع لينة فارمز" loading="lazy">`).join('')}</div>
-<div class="card" style="text-align:center"><p>عايز تعرف أكتر؟ افتح عرض «دليل الموظف الجديد» كامل.</p><button class="b" onclick="openLib('new-employee')">فتح دليل الموظف الجديد</button></div>`}
+<div class="ab-al">${[1,2,3,4].map(i=>`<img src="img/al${i}.jpg" alt="من مواقع لينة فارمز" loading="lazy">`).join('')}</div>`}
 function aboutCardH(){return `<button class="ab-cta" onclick="goEmpTab('about')"><img src="img/hero.jpg" alt=""><span><b>اعرف لينة فارمز</b><small>قصتنا، قيمنا، ورحلتك في أول شهر</small></span><em>←</em></button>`}
 
 /* SVG icons */
