@@ -642,7 +642,7 @@ function setTheme(t){applyTheme(t);toast(t==='light'?'تم تفعيل النمط
 applyTheme();
 
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2600)}
-const jobOf=u=>u.job||(Number(u.lv)>=0?LV[Number(u.lv)]:u.role),P=(k,id)=>((db.p[k]??={})[id]??={d:[],at:[],ok:0}),nz=t=>String(t||'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim(),
+const jobOf=u=>jaOf(u.job)||(Number(u.lv)>=0?LV[Number(u.lv)]:u.role),P=(k,id)=>((db.p[k]??={})[id]??={d:[],at:[],ok:0}),nz=t=>String(t||'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim(),
 jobsOf=c=>{if(c.jobs)return c.jobs;const m=/#وظائف:\s*([^\n]+)/.exec(c.intro||'');return m?m[1].split(/[|،,]/).map(nz).filter(Boolean):null},
 introOf=c=>String(c.intro||'').replace(/#وظائف:[^\n]*\n?/,'').trim(),
 avail0=u=>{const all=(db&&Array.isArray(db.c)?db.c:[]);const jb=nz(jobOf(u));const ex=all.filter(c=>{const j=jobsOf(c);return j&&j.some(k=>nz(k)===jb)});if(ex.length)return ex;const own=all.filter(c=>{const j=jobsOf(c);return j&&j.some(k=>jb.includes(nz(k)))});if(own.length)return own;const gen=all.filter(c=>!jobsOf(c));const level=Number(u&&u.lv);const matched=Number.isFinite(level)?gen.filter(c=>Array.isArray(c.lv)&&c.lv.includes(level)):[];return matched.length?matched:gen;},
@@ -991,6 +991,18 @@ const url=SB+'/storage/v1/object/public/course-media/'+path,dbc=/^[0-9a-f]{8}-[0
 if(!r||!r.ok)throw 0;await load();cm();toast('تم الرفع والحفظ')}catch(e){st.textContent='تعذر الرفع. تأكد من تشغيل سكريبت التخزين ومن أن الحجم ضمن حد خطتك.';bt.disabled=false}}
 boot();
 
+
+/* توحيد المسميات: المسمى في شيت الموظفين ← المسمى في الدليل الوظيفي */
+const JOB_ALIAS={
+ 'عامل ري':'عامل ري وتسميد','عامل ري (المنيا)':'عامل ري وتسميد',
+ 'عامل فحص':'عامل متخصص وقاية ومكافحة (نخال)','عامل متخصص فحص':'عامل متخصص وقاية ومكافحة (نخال)',
+ 'عامل زراعي مشاتل':'عامل متخصص مشاتل',
+ 'نخال':'عامل متخصص وقاية ومكافحة (نخال)',
+ 'فني صيانة شبكات الري':'عامل صيانة شبكات الري','فني صيانة شبكات':'عامل صيانة شبكات الري'
+};
+function jaKey(t){return String(t||'').replace(/[ًٌٍَُِّْ]/g,'').replace(/ى/g,'ي').replace(/ه(?=\s|$|\))/g,'ة').replace(/\s+/g,' ').replace(/\(\s*/g,'(').replace(/\s*\)/g,')').trim()}
+const JA_N=Object.fromEntries(Object.entries(JOB_ALIAS).map(([k,v])=>[jaKey(k),v]));
+function jaOf(j){if(!j)return j;return JA_N[jaKey(j)]||j}
 /* ===== Linah Lite: دليل الدورات + الكالندر + الدليل الوظيفي + العروض ===== */
 const LITE=true;
 const LIB=[
