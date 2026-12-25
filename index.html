@@ -552,6 +552,38 @@ h2,h3,.section-title{color:var(--t);font-weight:800;letter-spacing:0}
 .vx-box{width:min(420px,94vw);max-height:94vh;background:var(--c);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .vx-box video{width:100%;max-height:82vh;background:#000;display:block}
 </style>
+<style id="lite-navy">
+/* هوية Linah Training: كحلي وأبيض وذهبي */
+:root,:root[data-theme="light"]{--navy:#0f2a4a;--navy2:#1d4370;--gold:#c49a3a;--bg:#f5f7fb;--c:#ffffff;--cardbg:#ffffff;--t:#0f1e33;--m:#5b6b80;--b:#e1e7f0;--au:#0f2a4a;--g:#0f2a4a;--gb:#0f2a4a;--ok:#0f2a4a;--er:#c0392b}
+:root[data-theme="dark"]{--navy:#0f2a4a;--navy2:#1d4370;--gold:#d9b45c;--bg:#0a1424;--c:#111f35;--cardbg:#111f35;--t:#e8eef7;--m:#9fb0c6;--b:#22344f;--au:#d9b45c;--g:#d9b45c;--gb:#0f2a4a;--ok:#d9b45c}
+body:before{opacity:.08!important;filter:grayscale(1) brightness(.55) sepia(.25) hue-rotate(185deg)}
+:root[data-theme="dark"] body:before{opacity:.06!important;filter:grayscale(1) brightness(2)}
+header{border-bottom:2px solid var(--gold)!important}
+header>b{color:var(--navy)!important;letter-spacing:.2px}:root[data-theme="dark"] header>b{color:#fff!important}
+.b{background:var(--navy)!important;color:#fff!important;border:0!important}.b.o{background:transparent!important;color:var(--t)!important;border:1px solid var(--b)!important}
+:root[data-theme="dark"] .b{background:var(--gold)!important;color:#0a1424!important}
+.section-title{border-inline-start-color:var(--gold)!important}
+.bar i{background:linear-gradient(90deg,var(--navy2),var(--gold))!important}
+.bottom-nav button.on{color:var(--navy)!important}.bottom-nav button.on .icon{background:color-mix(in srgb,var(--gold) 22%,transparent)!important}
+:root[data-theme="dark"] .bottom-nav button.on{color:var(--gold)!important}
+.lx-hero{background:linear-gradient(135deg,#0f2a4a 0%,#1a3c64 62%,#24507f 100%)!important;border-bottom:3px solid var(--gold)}
+.lx-hero:after{background:rgba(196,154,58,.14)!important}
+.lx-date{background:color-mix(in srgb,var(--navy) 9%,var(--c))!important;color:var(--navy)!important}
+:root[data-theme="dark"] .lx-date{background:color-mix(in srgb,var(--gold) 14%,var(--c))!important;color:var(--gold)!important}
+.lx-chips button.on{background:var(--navy)!important;border-color:var(--navy)!important}
+:root[data-theme="dark"] .lx-chips button.on{background:var(--gold)!important;border-color:var(--gold)!important;color:#0a1424!important}
+.lx-next{border-inline-start-color:var(--gold)!important}
+.lx-jb h5{color:var(--navy)!important}:root[data-theme="dark"] .lx-jb h5{color:var(--gold)!important}
+.lx-path .cur{background:var(--navy)!important}.lx-jh em{background:var(--navy)!important}.lx-jh em.v{background:var(--gold)!important}
+.lx-job.me{border-color:var(--gold)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 22%,transparent)!important}
+.lx-cl span{background:color-mix(in srgb,var(--navy) 7%,var(--c))!important;border-color:color-mix(in srgb,var(--navy) 18%,transparent)!important}
+.vx-pl{color:var(--navy)!important}
+.lghero,.lgx{background:linear-gradient(180deg,#0f2a4a,#0a1d36)!important}
+.lgx .tagline h1{color:#fff!important}.lgx .tagline small{color:var(--gold)!important;letter-spacing:1.5px}.lgx .tagline p,.lgx .brand b{color:#d3dceb!important}
+.lgx .card{border-top:3px solid var(--gold)!important}.lgx, .lgx p.m, .lgx .ft{color:#b8c5d8}
+.lgx .card .m,.lgx .card p{color:var(--m)!important}
+:root[data-theme="dark"] .ib{color:var(--gold)!important}
+</style>
 </head><body><div id="app"></div>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -917,7 +949,7 @@ function profileH(){
 function coursesH(){
   const u=S.u,a=avail(u),q=(S.cq||'').toLowerCase();
   const list=a.filter(c=>(!q||c.t.toLowerCase().includes(q))&&(!CC||catOf(c.t)==CC));
-  return (S.u.role=='Employee'?aboutCardH():'')+`<h3 class="section-title">دوراتي (${a.length})</h3><p class="mine-note">الدورات المخصصة لوظيفتك: ${E(jobOf(u)||'')}</p>
+  return `<h3 class="section-title">دوراتي (${a.length})</h3><p class="mine-note">الدورات المخصصة لوظيفتك: ${E(jobOf(u)||'')}</p>
   <div class="fchips">${FCATS.map(f=>`<button class="fc ${CC==f[0]?'on':''}" onclick="setCC('${f[0]}')">${f[1]}${f[0]?' ('+a.filter(c=>catOf(c.t)==f[0]).length+')':''}</button>`).join('')}</div><input class="noprint" placeholder="ابحث في دوراتي" value="${E(S.cq||'')}" oninput="S.cq=this.value;R()">
   ${list.map(c=>{const pre=c.pre&&(db.all||db.c).find(x=>x.id==c.pre);const locked=pre&&!db.certs.some(x=>x.code==u.code&&x.cid===pre.id);return courseCard(c,pc(u.code,c),locked,pre)}).join('')||'<div class="card"><p class="m">لا توجد دورات متاحة لوظيفتك حاليًا</p></div>'}
 `;
