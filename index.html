@@ -478,7 +478,7 @@ h2,h3,.section-title{color:var(--t);font-weight:800;letter-spacing:0}
 .section-title{font-size:17px!important;margin:22px 4px 10px!important;padding-inline-start:10px;border-inline-start:3px solid var(--au)}
 .b{border-radius:12px!important;font-weight:700!important;min-height:42px}
 .bottom-nav{max-width:760px;margin:0 auto;left:0;right:0;background:color-mix(in srgb,var(--c) 94%,transparent)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--b)!important;border-bottom:0!important;border-radius:20px 20px 0 0!important;box-shadow:0 -6px 24px rgba(16,40,24,.08)!important;padding-top:8px!important}
-.bottom-nav button{font-size:11px!important;font-weight:600!important;color:var(--m)!important;gap:3px!important}
+.bottom-nav button{font-size:10.5px!important;padding-inline:0!important;font-weight:600!important;color:var(--m)!important;gap:3px!important}
 .bottom-nav button .icon svg{width:22px;height:22px;fill:currentColor}
 .bottom-nav button.on{color:var(--au)!important}
 .bottom-nav button.on .icon{background:color-mix(in srgb,var(--au) 14%,transparent);border-radius:12px;padding:3px 14px}
@@ -594,7 +594,19 @@ header>b{color:var(--navy)!important;letter-spacing:.2px}:root[data-theme="dark"
 .ib{color:var(--navy)!important;background:color-mix(in srgb,var(--navy) 7%,var(--c))!important}:root[data-theme="dark"] .ib{color:var(--gold)!important;background:color-mix(in srgb,var(--gold) 10%,var(--c))!important}
 .ib-dl{background:var(--gold)!important;color:#0f2a4a!important;font-weight:900;font-size:18px}
 .fc.on,.fchips .fc.on{background:var(--navy)!important;border-color:var(--navy)!important;color:#fff!important}:root[data-theme="dark"] .fc.on{background:var(--gold)!important;border-color:var(--gold)!important;color:#0a1424!important}
-</style></head><body><div id="app"></div>
+</style><style id="lite-prog">
+.pg-head{text-align:center;padding:18px 8px 6px}.pg-head small{color:var(--gold);font-weight:800;letter-spacing:.5px}.pg-head h2{margin:4px 0;font-size:22px;color:var(--t)}.pg-head p{margin:0;color:var(--m);font-size:13.5px}
+.pg-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:14px 0}
+@media(min-width:640px){.pg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pg-card{all:unset;box-sizing:border-box;display:block;cursor:pointer;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:var(--c);box-shadow:0 2px 4px rgba(15,42,74,.06),0 12px 28px rgba(15,42,74,.14);border:1px solid var(--b);transition:transform .18s}
+.pg-card:active{transform:scale(.985)}.pg-card:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.pg-card img{width:100%;height:100%;object-fit:cover;display:block}
+.pg-m{padding:0!important;overflow:hidden;max-width:560px}.pg-m>img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-bottom:3px solid var(--gold)}
+.cw h3,.pg-mb h3{color:var(--navy)!important;border-color:var(--gold)!important}:root[data-theme="dark"] .cw h3{color:var(--t)!important}
+.pg-mb{padding:14px 16px 16px}.pg-mb h3{margin:0 0 8px}.pg-mb h5{margin:14px 0 6px;color:var(--navy)}:root[data-theme="dark"] .pg-mb h5{color:var(--gold)}
+.pg-ses{border:1px solid var(--b);border-radius:12px;padding:8px 10px;margin-bottom:6px}.pg-ses b{display:block;font-size:14px}.pg-ses small{color:var(--m);font-size:12.5px}
+</style>
+</head><body><div id="app"></div>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
@@ -733,7 +745,7 @@ async function logout(){try{await rpc('app_logout',{p_token:S.t})}catch(e){}stok
 async function verify(){const n=$('#vn').value.trim();if(!n)return;try{const r=await rpc('app_verify_cert',{p_no:n});$('#vr').innerHTML=r.found?`<b class="ok">شهادة صحيحة:</b> ${E(r.name)}، ${E(r.course)}، ${r.score}%، ${r.date}`:'<b class="er">رقم الشهادة غير موجود</b>'}catch(e){$('#vr').textContent='تعذر الاتصال'}}
 const loginH=()=>`<div class="lgx"><div class="brand"><img src="${MARK}" alt="شعار Linah Farms"><b>Linah Farms</b></div><div class="tagline"><small>LINAH FARMS · LEARNING</small><h1>نتعلم اليوم<br>لنصنع جودة الغد</h1><p>منصة لينة فارمز للتدريب والتطوير</p></div>${installH()}<div class="lg"><div class="card"><label for="code">كود الموظف</label><input id="code" placeholder="أدخل كودك الوظيفي" autocomplete="username" onkeydown="event.key=='Enter'&&$('#pin').focus()"><label for="pin">الرقم السري</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" onkeydown="event.key=='Enter'&&login()"><button class="b" id="lb" onclick="login()">تسجيل الدخول</button><p class="m">أول مرة؟ الرقم السري المبدئي يسلّمه لك المشرف.</p></div></div><p class="story">منذ عام 1997 تزرع لينة فارمز الصحراء في الواحات البحرية لتنتج تمور مجدول عالية الجودة، وبفريقنا نواصل الرحلة من الزراعة إلى التعبئة والتصدير.</p></div>`;
 const head=()=>`<header><span class="lp"><img src="${LOCKUP}" alt="Linah Farms" height="34" style="display:block"></span><b>منصة التدريب</b><button class="ib ib-dl" onclick="${isStandalone()?'shareApp()':'doInstall()'}" aria-label="${isStandalone()?'مشاركة التطبيق':'تنزيل التطبيق'}">${isStandalone()?'⇪':'⬇'}</button><button class="ib" onclick="setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark')" aria-label="المظهر">${ICO.moon}</button><button class="ib" onclick="pinF()" aria-label="الرقم السري">${ICO.key}</button><button class="ib" onclick="logout()" aria-label="خروج">${ICO.logout}</button></header>`;
-function empPageH(){return ({home:homeH,courses:coursesH,news:newsPageH,tips:tipsH,profile:profileH,cal:calH,guide:guideH,vid:vidH,about:aboutH}[S.etab||'courses'])()}
+function empPageH(){return ({home:homeH,courses:coursesH,news:newsPageH,tips:tipsH,profile:profileH,cal:calH,guide:guideH,vid:vidH,about:aboutH,prog:progH}[S.etab||'courses'])()}
 function newsH(){return ''}
  function newsForm(){form('نشر خبر جديد',[['title','العنوان','text'],['body','النص','area'],['img','صورة (اختياري)','img']],{title:'',body:'',img:''},
 async x=>{let img=x.img;if(img){img=await shrinkImg(img)}const r=await rpc('app_add_news',{p_token:S.t,p_title:x.title,p_body:x.body,p_image:img||null});return r.ok?0:'تعذر النشر'})}
@@ -751,7 +763,7 @@ function homeH(){
   ${nx?`<h3 class="section-title">تابع تعلمك</h3>${courseCard(nx[0],nx[1])}<button class="b o" style="width:100%" onclick="goEmpTab('courses')">عرض كل دوراتي (${a.length})</button>`:''}
   ${homeNewsH()}`;
 }
-function goEmpTab(tab){if(!['courses','cal','guide','profile','news','about','vid'].includes(tab))tab='courses';S.c=null;S.ex=null;S.etab=tab;try{R();window.scrollTo(0,0)}catch(e){console.error('Navigation error',e);toast('تعذر فتح الصفحة، حدّث التطبيق وحاول مرة أخرى')}return false}
+function goEmpTab(tab){if(!['courses','cal','guide','profile','news','about','vid','prog'].includes(tab))tab='courses';S.c=null;S.ex=null;S.etab=tab;try{R();window.scrollTo(0,0)}catch(e){console.error('Navigation error',e);toast('تعذر فتح الصفحة، حدّث التطبيق وحاول مرة أخرى')}return false}
 function openC(id){S.c=id;S.ex=null;try{const seen=JSON.parse(localStorage.getItem(seenKey())||'{}');seen[id]=1;localStorage.setItem(seenKey(),JSON.stringify(seen))}catch(e){}R();scrollTo(0,0)}
 function courseH(){const c=(db.all||db.c).find(x=>x.id==S.c),u=S.u,p=P(u.code,c.id),all=p.d.length>=c.l.length,best=p.at.length?Math.max(...p.at.map(a=>a.s)):0;
 return`<button class="b s o" onclick="S.c=null;S.ex=null;R()">رجوع</button><section class="card"><h2>${E(c.t)}</h2><p>${E(introOf(c))}</p>${c.obj?`<h4>أهداف الدورة</h4><ul>${c.obj.split('\n').filter(Boolean).map(x=>`<li>${E(x)}</li>`).join('')}</ul>`:''}<div class="bar"><i style="width:${pc(u.code,c)}%"></i></div><p class="m">نسبة الإتمام ${pc(u.code,c)}%${p.ok?'، تم اجتياز الدورة':''}</p></section>
@@ -867,8 +879,8 @@ function del(k,id,label){confirmBox(`هل تريد حذف "${label||id}"؟ لا 
 async function delReal(k,id){
 try{const r=k=='u'?await rpc('app_delete_employee',{p_token:S.t,p_code:id}):await rpc('app_delete_course',{p_token:S.t,p_course:id});
 if(!r.ok)return toast(r.error=='self'?'لا يمكنك حذف حسابك':r.error=='last_admin'?'لا يمكن حذف آخر Admin':'تعذر الحذف');await load();R();toast('تم الحذف')}catch(e){toast('تعذر الحذف')}}
-function adminH(){const T=S.u.role=='Trainer'?[['rep','التقارير'],['crs','الدورات'],['cal','الكالندر'],['guide','الدليل'],['vid','فيديوهات'],['post','المنشورات']]:[['rep','التقارير'],['emp','العاملون'],['crs','الدورات'],['cal','الكالندر'],['guide','الدليل'],['vid','فيديوهات'],['fbk','الملاحظات'],['post','المنشورات'],...(S.u.role=='Admin'?[['sec','الأمان']]:[])];if(!T.some(t=>t[0]==S.tab))S.tab=T[0][0];
-return (S.tab=='mine'?'':`<p class="mine-note">${E(S.u.name)} · ${S.u.role}</p>`)+({mine:coursesH,rep:repH,emp:empH,crs:crsH,cer:cerH,fbk:fbkH,att:attH,sec:secH,post:postAdmH,news:newsH,tips:tipsH,cal:calH,guide:guideH,lib:libH,vid:vidH}[S.tab])()}
+function adminH(){const T=S.u.role=='Trainer'?[['rep','التقارير'],['crs','الدورات'],['prog','البرامج'],['cal','الكالندر'],['guide','الدليل'],['vid','فيديوهات'],['post','المنشورات']]:[['rep','التقارير'],['emp','العاملون'],['crs','الدورات'],['prog','البرامج'],['cal','الكالندر'],['guide','الدليل'],['vid','فيديوهات'],['fbk','الملاحظات'],['post','المنشورات'],...(S.u.role=='Admin'?[['sec','الأمان']]:[])];if(!T.some(t=>t[0]==S.tab))S.tab=T[0][0];
+return (S.tab=='mine'?'':`<p class="mine-note">${E(S.u.name)} · ${S.u.role}</p>`)+({mine:coursesH,rep:repH,emp:empH,crs:crsH,cer:cerH,fbk:fbkH,att:attH,sec:secH,post:postAdmH,news:newsH,tips:tipsH,cal:calH,guide:guideH,lib:libH,vid:vidH,prog:progH}[S.tab])()}
 let NAV_GUARD=false,NAV_EXIT=0;
 function navSync(){if(S.u&&!NAV_GUARD){try{history.pushState({g:1},'')}catch(e){}NAV_GUARD=true}}
 window.addEventListener('popstate',()=>{if(!S.u)return;const emp=S.u.role=='Employee';
@@ -887,14 +899,15 @@ function bottomNav(){
   if(isEmp){
     items = [
       {id:'courses', icon:'📚', label:'الدورات', tab:'etab'},
+      {id:'prog', icon:'🎓', label:'البرامج', tab:'etab'},
       {id:'cal', icon:'📅', label:'الكالندر', tab:'etab'},
       {id:'guide', icon:'🧭', label:'الدليل', tab:'etab'},
       {id:'vid', icon:'🎬', label:'فيديوهات', tab:'etab'},
       {id:'profile', icon:'👤', label:'ملفي', tab:'etab'}
     ];
   } else {
-    const T = S.u.role=='Trainer' ? [['rep','📊','التقارير'],['crs','📚','الدورات'],['cal','📅','الكالندر'],['guide','🧭','الدليل'],['vid','🎬','فيديوهات'],['post','📢','المنشورات']] 
-      : [['rep','📊','التقارير'],['emp','👥','العاملون'],['crs','📚','الدورات'],['cal','📅','الكالندر'],['guide','🧭','الدليل'],['vid','🎬','فيديوهات'],['fbk','💬','الملاحظات'],['post','📢','المنشورات']];
+    const T = S.u.role=='Trainer' ? [['rep','📊','التقارير'],['crs','📚','الدورات'],['prog','🎓','البرامج'],['cal','📅','الكالندر'],['guide','🧭','الدليل'],['vid','🎬','فيديوهات'],['post','📢','المنشورات']] 
+      : [['rep','📊','التقارير'],['emp','👥','العاملون'],['crs','📚','الدورات'],['prog','🎓','البرامج'],['cal','📅','الكالندر'],['guide','🧭','الدليل'],['vid','🎬','فيديوهات'],['fbk','💬','الملاحظات'],['post','📢','المنشورات']];
     if(S.u.role=='Admin') T.push(['sec','🔒','الأمان']);
     items = T.map(([id,icon,label])=>({id, icon, label, tab:'tab'}));
     items.push({id:'logout', icon:'🚪', label:'خروج', action:'logout'});
@@ -1191,10 +1204,21 @@ function installH(){if(isStandalone())return `<button class="ix" onclick="shareA
 async function doInstall(){if(INST){INST.prompt();const r=await INST.userChoice.catch(()=>null);INST=null;R();return}
  const ios=isIOS();S.m=`<div class="modal" onclick="if(event.target==this){S.m='';R()}"><div class="cw"><h3>تثبيت التطبيق</h3>${ios?`<ol class="ix-steps"><li>افتح الرابط من متصفح <b>Safari</b></li><li>دوس زرار المشاركة <b>⬆︎</b> تحت</li><li>اختار <b>Add to Home Screen</b> «إضافة إلى الشاشة الرئيسية»</li><li>دوس <b>Add</b></li></ol>`:`<ol class="ix-steps"><li>افتح الرابط من <b>Chrome</b></li><li>دوس على النقط التلاتة <b>⋮</b> فوق</li><li>اختار <b>تثبيت التطبيق</b> أو <b>Add to Home screen</b></li><li>دوس <b>تثبيت</b></li></ol>`}<p class="m">الرابط: <b dir="ltr">linah-training.vercel.app</b></p><button class="b" onclick="navigator.clipboard&&navigator.clipboard.writeText(location.origin).then(()=>toast('تم نسخ الرابط')).catch(()=>{})">نسخ الرابط لزمايلك</button> <button class="b o" onclick="S.m='';R()">تمام</button></div></div>`;R()}
 
+/* ---------- برامج المدرب: أغلفة الدورات ---------- */
+function progH(){lFetch();if(!LCAL)return lLoad();const P=(LCAL.programs||[]).filter(x=>x.id);
+ return `<section class="pg-head"><small>البرامج التدريبية</small><h2>برامج إدارة التدريب والتطوير</h2><p>إعداد وتقديم م. أحمد فتحي</p></section>
+ <div class="pg-grid">${P.map(x=>`<button class="pg-card" onclick="openProg('${E(x.id)}')" aria-label="${E(x.t)}"><img src="cov/${E(x.id)}.jpg" alt="${E(x.t)}" loading="lazy"></button>`).join('')}</div>`}
+function openProg(id){const x=(LCAL.programs||[]).find(p=>p.id==id);if(!x)return;const ss=LCAL.sessions.filter(s=>s.id==id);
+ S.m=`<div class="modal" onclick="if(event.target==this){S.m='';R()}"><div class="cw pg-m"><img src="cov/${E(id)}.jpg" alt="${E(x.t)}"><div class="pg-mb"><h3>${E(x.t)}</h3>
+ <div class="lx-tags">${x.lv&&x.lv!='—'?`<span>${E(x.lv)}</span>`:''}${x.dps?`<span>${x.dps} ${x.dps>2?'أيام':x.dps==2?'يومان':'يوم'} للجلسة</span>`:''}${x.sl?`<span>${x.sl} شريحة</span>`:''}</div>
+ ${ss.length?`<h5>المواعيد</h5>${ss.map(s=>`<div class="pg-ses"><b>${E(s.days)}</b><small>${E(s.lv&&s.lv!='—'?s.lv+' · ':'')}${E(s.aud||'')}</small></div>`).join('')}`:'<p class="m">لا توجد مواعيد في الخطة الحالية.</p>'}
+ <button class="b" onclick="S.m='';R()">إغلاق</button></div></div></div>`;R()}
+
 /* SVG icons */
 Object.assign(ICO,{
  cal:'<svg viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2zm-2 8h14v10H5zm2 2v2h2v-2zm4 0v2h2v-2zm4 0v2h2v-2z"/></svg>',
  guide:'<svg viewBox="0 0 24 24"><path d="M3 21h18v-2H3zM5 17h3v-6H5zm5.5 0h3V7h-3zM16 17h3V3h-3z"/></svg>',
+ prog:'<svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9zM5 13.2V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.8z"/></svg>',
  vid:'<svg viewBox="0 0 24 24"><path d="M4 5h12a2 2 0 0 1 2 2v2.5l4-2.5v10l-4-2.5V17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>',
  lib:'<svg viewBox="0 0 24 24"><path d="M3 4h18v12H13v2h3v2H8v-2h3v-2H3zm2 2v8h14V6zm4 1.5 5 2.5-5 2.5z"/></svg>'
 });
