@@ -766,7 +766,7 @@ const bySoft=a=>{const o={adm:0,agri:1,tech:2};return a.map((c,i)=>[c,i]).sort((
 const jobOf=u=>jaOf(u.job)||(Number(u.lv)>=0?LV[Number(u.lv)]:u.role),P=(k,id)=>((db.p[k]??={})[id]??={d:[],at:[],ok:0}),nz=t=>String(t||'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim(),
 jobsOf=c=>{if(c.jobs)return c.jobs;const m=/#وظائف:\s*([^\n]+)/.exec(c.intro||'');return m?m[1].split(/[|،,]/).map(nz).filter(Boolean):null},
 introOf=c=>String(c.intro||'').replace(/#وظائف:[^\n]*\n?/,'').trim(),
-avail0=u=>bySoft(avail1(u)),avail1=u=>{const all=(db&&Array.isArray(db.c)?db.c:[]);const jb=nz(jobOf(u));const ex=all.filter(c=>{const j=jobsOf(c);return j&&j.some(k=>nz(k)===jb)});if(ex.length)return ex;const own=all.filter(c=>{const j=jobsOf(c);return j&&j.some(k=>jb.includes(nz(k)))});if(own.length)return own;const gen=all.filter(c=>!jobsOf(c));const level=Number(u&&u.lv);const matched=Number.isFinite(level)?gen.filter(c=>Array.isArray(c.lv)&&c.lv.includes(level)):[];return matched.length?matched:gen;},
+avail0=u=>bySoft(avail1(u)),avail1=u=>{const all=(db&&Array.isArray(db.c)?db.c:[]);const jb=nz(String(jobOf(u)||'').replace(/\(\s*المنيا\s*\)/g,' '));const ex=all.filter(c=>{const j=jobsOf(c);return j&&j.some(k=>nz(k)===jb)});if(ex.length)return ex;const own=all.filter(c=>{const j=jobsOf(c);return j&&j.some(k=>jb.includes(nz(k)))});if(own.length)return own;const gen=all.filter(c=>!jobsOf(c));const level=Number(u&&u.lv);const matched=Number.isFinite(level)?gen.filter(c=>Array.isArray(c.lv)&&c.lv.includes(level)):[];return matched.length?matched:gen;},
 pc=(k,c)=>{const p=P(k,c.id);return Math.min(100,Math.round((p.d.length+(p.ok?1:0))*100/(c.l.length+1)))},
 avg=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):0,comp0=u=>avg(avail0(u).map(c=>pc(u.code,c))),emps=()=>db.u.filter(u=>u.role=='Employee'),
 stat0=u=>{const s=avail0(u).map(c=>pc(u.code,c));return!s.length?'—':s.every(x=>x==100)?'مكتمل':s.some(x=>x>0)?'قيد التدريب':'لم يبدأ'},
@@ -1157,7 +1157,8 @@ const SEE_ALL=['1457']; // المدرب: م. أحمد فتحي يشوف الخط
 const isTrainerU=()=>!!(S.u&&SEE_ALL.includes(String(S.u.code)));
 const isEmpU=()=>!!(S.u&&S.u.role=='Employee'&&!isTrainerU());
 const homeTab=()=>isTrainerU()?'cal':'courses';
-const jobN=s=>nz(s).replace(/[()]/g,'').replace(/\s+/g,' ').trim();
+const LOC_RX=/\(\s*المنيا\s*\)/g;
+const jobN=s=>nz(String(s||'').replace(LOC_RX,' ')).replace(/[()]/g,'').replace(/\s+/g,' ').trim();
 function mySes(){const all=(LCAL&&LCAL.sessions)||[];if(!isEmpU())return all;const jb=jobN(jobOf(S.u)||''),cs=avail(S.u).map(c=>c.t);
  return all.filter(x=>{const au=String(x.aud||'').split('،').map(jobN);if(/كل الموظفين/.test(x.aud||''))return isNewEmp(S.u);if(au.some(a=>a===jb||a.split('–')[0].trim()===jb))return true;return false})}
 function isNewEmp(u){const d=u.since?new Date(u.since):null;return !!d&&!isNaN(d)&&Date.now()-d.getTime()<90*864e5}
