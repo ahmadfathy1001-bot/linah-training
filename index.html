@@ -1259,7 +1259,7 @@ const VCATS=[['q','جودة التمر المجدول','🌴'],['o','عمليا�
 const RECAP={k:'recap-2026',t:'Training Season 2026',d:'1:00'};
 function recapH(){return `<button type="button" class="rcp" onclick="playVid('${RECAP.k}')" aria-label="تشغيل ملخص موسم التدريب 2026"><img src="vid/${RECAP.k}-wide.jpg" alt=""><span class="vx-pl">▶</span><em>${RECAP.d}</em><span class="rcp-t"><b data-noi18n dir="ltr">${RECAP.t}</b><small>ملخص موسم التدريب 2026</small></span></button>`}
 function vxCard(v){return `<article class="vx" onclick="playVid('${v.k}')"><div class="vx-th"><img src="vid/${v.k}.jpg" alt="" loading="lazy"><span class="vx-pl">▶</span><em>${v.d}</em></div><b>${E(v.t)}</b></article>`}
-const MENTOR_URL='https://www.almentor.net/ar';
+const MENTOR_URL='https://www.almentor.net/';
 function openMentor(){let w=null;try{w=window.open(MENTOR_URL,'_blank')}catch(e){}if(w){try{w.opener=null}catch(e){}}else{location.href=MENTOR_URL}return false}
 function mentH(){const st=[['🗣️','اسأل مديرك المباشر','عن الدورات المناسبة لوظيفتك ومسارك الوظيفي.'],['💻','ادخل منصة المنتور','وابدأ الدورة من الموبايل أو الكمبيوتر في الوقت اللي يناسبك.'],['✅','كمّل الدورة للآخر','وطبّق اللي اتعلمته في شغلك اليومي.'],['📩','ابعت الشهادة','لإدارة التدريب والتطوير عشان تتسجل في ملفك.']];
  const ex=[['مهارات التواصل','Soft Skills'],['إدارة الوقت','Soft Skills'],['القيادة وإدارة الفريق','للمشرفين'],['Excel للأعمال','مهارات عملية']];
