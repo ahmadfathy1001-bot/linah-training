@@ -824,7 +824,7 @@ function homeH(){
   ${nx?`<h3 class="section-title">تابع تعلمك</h3>${courseCard(nx[0],nx[1])}<button class="b o" style="width:100%" onclick="goEmpTab('courses')">عرض كل دوراتي (${a.length})</button>`:''}
   ${homeNewsH()}`;
 }
-function goEmpTab(tab){if(!['courses','cal','guide','profile','news','about','vid','prog'].includes(tab))tab='courses';S.c=null;S.ex=null;S.etab=tab;try{R();window.scrollTo(0,0)}catch(e){console.error('Navigation error',e);toast('تعذر فتح الصفحة، حدّث التطبيق وحاول مرة أخرى')}return false}
+function goEmpTab(tab){if(!['courses','cal','guide','profile','news','about','vid','prog','ment'].includes(tab))tab='courses';S.c=null;S.ex=null;S.etab=tab;try{R();window.scrollTo(0,0)}catch(e){console.error('Navigation error',e);toast('تعذر فتح الصفحة، حدّث التطبيق وحاول مرة أخرى')}return false}
 function openC(id){S.c=id;S.ex=null;try{const seen=JSON.parse(localStorage.getItem(seenKey())||'{}');seen[id]=1;localStorage.setItem(seenKey(),JSON.stringify(seen))}catch(e){}R();scrollTo(0,0)}
 function courseH(){const c=(db.all||db.c).find(x=>x.id==S.c),io=introOf(c);
 return`<button class="b s o" onclick="S.c=null;S.ex=null;R()">رجوع</button><section class="card"><h2>${E(c.t)}</h2><p class="m">نوع الدورة: <span class="chip cat-${catOf(c.t)}">${CAT_L[catOf(c.t)]}</span></p>${trBadge(trainerOf(c))}${io?`<p>${E(io)}</p>`:''}${c.obj?`<h4>أهداف الدورة</h4><ul>${c.obj.split('\n').filter(Boolean).map(x=>`<li>${E(x)}</li>`).join('')}</ul>`:''}</section>
@@ -976,7 +976,7 @@ function bottomNav(){
   return `<nav class="bottom-nav">${items.map(it=>{
     const isOn = !it.action && it.id==current;
     const onclick = it.action ? it.action+'()' : (isEmp ? `goEmpTab('${it.id}')` : `S.c=null;S.ex=null;S.${it.tab}='${it.id}';R()`);
-    return `<button type="button" class="${isOn?'on':''}" onclick="${isEmp?`return goEmpTab('${it.id}')`:onclick}"><span class="icon">${ICO[it.id]||it.icon}</span><span>${it.label}</span></button>`;
+    return `<button type="button" class="${isOn?'on':''}" onclick="${it.id=='ment'?'return openMentor()':isEmp?`return goEmpTab('${it.id}')`:onclick}"><span class="icon">${ICO[it.id]||it.icon}</span><span>${it.label}</span></button>`;
   }).join('')}</nav>`;
 }
 
