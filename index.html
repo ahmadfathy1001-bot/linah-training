@@ -1253,9 +1253,10 @@ const VIDS=[
  {k:'grading',c:'q',t:'معايير تصنيف المجدول',d:'0:25'},{k:'stages',c:'q',t:'مراحل نمو ثمرة المجدول',d:'0:37'},{k:'defects',c:'q',t:'عيوب التمر المجدول',d:'0:47'},
  {k:'pollination',c:'o',t:'طرق التلقيح',d:'0:52'},{k:'calendar',c:'o',t:'تقويم عمليات النخلة',d:'0:42'},{k:'tools',c:'o',t:'أدوات المزرعة',d:'0:38'},
  {k:'weevil-signs',c:'p',t:'النخلة أمانة: علامات سوسة النخيل',d:'0:47'},{k:'weevil',c:'p',t:'سوسة النخيل الحمراء: دورة الحياة والخطورة',d:'0:53'},
- {k:'career',c:'c',t:'المسار الوظيفي في قطاع النخيل',d:'0:45'}
+ {k:'career',c:'c',t:'المسار الوظيفي في قطاع النخيل',d:'0:45'},
+ {k:'offshoots',c:'t',t:'الحلقة 1: تقليع الفسائل',d:'0:30'}
 ];
-const VCATS=[['q','جودة التمر المجدول','🌴'],['o','عمليات خدمة النخلة','🧺'],['p','وقاية النخيل','🛡️'],['c','المسار الوظيفي','🧭']];
+const VCATS=[['t','العمليات الفنية للنخيل','🎬','سلسلة العمليات الفنية للنخيل داخل لينة فارمز'],['q','جودة التمر المجدول','🌴'],['o','عمليات خدمة النخلة','🧺'],['p','وقاية النخيل','🛡️'],['c','المسار الوظيفي','🧭']];
 const RECAP={k:'recap-2026',t:'Training Season 2026',d:'1:00'};
 function recapH(){return `<button type="button" class="rcp" onclick="playVid('${RECAP.k}')" aria-label="تشغيل ملخص موسم التدريب 2026"><img src="vid/${RECAP.k}-wide.jpg" alt=""><span class="vx-pl">▶</span><em>${RECAP.d}</em><span class="rcp-t"><b data-noi18n dir="ltr">${RECAP.t}</b><small>ملخص موسم التدريب 2026</small></span></button>`}
 function vxCard(v){return `<article class="vx" onclick="playVid('${v.k}')"><div class="vx-th"><img src="vid/${v.k}.jpg" alt="" loading="lazy"><span class="vx-pl">▶</span><em>${v.d}</em></div><b>${E(v.t)}</b></article>`}
@@ -1273,7 +1274,7 @@ function vidH(){const f=S.vc||'all',cats=VCATS.filter(c=>f=='all'||f==c[0]);
  return lHero('فيديوهات تدريبية','مراجعة سريعة في أقل من دقيقة · '+VIDS.length+' فيديوهات')+
  `<div class="tabs vx-tabs"><button class="${f=='all'?'on':''}" onclick="S.vc='all';R()">الكل</button>${VCATS.map(c=>`<button class="${f==c[0]?'on':''}" onclick="S.vc='${c[0]}';R()">${c[1]}</button>`).join('')}</div>`+
  (f=='all'?recapH():'')+
- cats.map(c=>{const vs=VIDS.filter(v=>v.c==c[0]);return `<section class="vx-sec"><h3 class="section-title vx-h"><span>${c[2]}</span>${c[1]}<small>${vs.length} ${vs.length>2?'فيديوهات':'فيديو'}</small></h3><div class="vx-grid">${vs.map(vxCard).join('')}</div></section>`}).join('')}
+ cats.map(c=>{const vs=VIDS.filter(v=>v.c==c[0]);return `<section class="vx-sec"><h3 class="section-title vx-h"><span>${c[2]}</span>${c[3]||c[1]}<small>${vs.length} ${vs.length>2?'فيديوهات':'فيديو'}</small></h3><div class="vx-grid">${vs.map(vxCard).join('')}</div></section>`}).join('')}
 function playVid(k){const v=[RECAP,...VIDS].find(x=>x.k==k);if(!v)return;S.m=`<div class="modal vx-m" onclick="if(event.target==this){S.m='';R()}"><div class="vx-box"><div class="lx-pvh"><b>${E(v.t)}</b><button class="ib" onclick="S.m='';R()" aria-label="إغلاق">✕</button></div><video controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false" src="vid/${k}.mp4" poster="vid/${k}.jpg" controls autoplay playsinline preload="metadata"></video></div></div>`;R()}
 
 
