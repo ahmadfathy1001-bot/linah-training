@@ -673,18 +673,18 @@ html.en [style*="text-align:right"]{text-align:left!important}
 </style><style id="cg-css">
 .cg-wrap{margin:10px 0 16px}
 .cg-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.cg-dn{text-align:center;font-size:11px;font-weight:700;color:var(--m);padding:2px 0}
+.cg-dn{text-align:center;font-size:11px;font-weight:800;color:var(--t);padding:2px 0}
 .cg-d{min-height:64px;background:var(--c);border:1px solid var(--b);border-radius:9px;padding:4px;display:flex;flex-direction:column;gap:3px;overflow:hidden}
 .cg-e{background:transparent;border:0}
-.cg-off{background:color-mix(in srgb,var(--m) 12%,var(--c));color:var(--m)}
+.cg-off{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--m) 14%,var(--c)) 0 6px,color-mix(in srgb,var(--m) 22%,var(--c)) 6px 12px);color:var(--m)}
 .cg-we{background:transparent;border-style:dashed;color:var(--m)}
-.cg-hol{background:color-mix(in srgb,#e57373 16%,var(--c))}
+.cg-hol{background:color-mix(in srgb,#e57373 22%,var(--c));border-color:color-mix(in srgb,#e57373 45%,var(--c))}.cg-hol .cg-t{color:#c0392b;font-weight:700}:root[data-theme=dark] .cg-hol .cg-t{color:#ff9a8f}
 .cg-today{outline:2px solid #c2a45e;outline-offset:1px}
-.cg-n{display:flex;justify-content:space-between;align-items:baseline;gap:2px}.cg-n b{font-size:12.5px}.cg-n small{font-size:9.5px;color:var(--m);display:none}
+.cg-n{display:flex;justify-content:space-between;align-items:baseline;gap:2px}.cg-n b{font-size:14px;font-weight:800;color:var(--t)}.cg-off .cg-n b,.cg-we .cg-n b{color:var(--m);font-weight:600}.cg-n small{font-size:9.5px;color:var(--m);display:none}
 .cg-t{font-size:9.5px;line-height:1.2;color:var(--m)}
-.cg-ev{border-radius:6px;padding:3px 4px;color:#fff;font-size:10px;line-height:1.25;display:flex;flex-direction:column}
-.cg-ev b{font-size:10.5px}.cg-ev span,.cg-ev small{display:none}
-.cg-leg{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:12px;color:var(--m)}
+.cg-ev{border-radius:6px;padding:3px 4px;box-shadow:0 1px 2px rgba(0,0,0,.25);text-align:center;color:#fff;font-size:10px;line-height:1.25;display:flex;flex-direction:column}
+.cg-ev b{font-size:12px;font-weight:800;letter-spacing:.3px}.cg-ev span,.cg-ev small{display:none}
+.cg-leg{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:12.5px;color:var(--t)}
 .cg-leg span{display:flex;align-items:center;gap:6px}.cg-leg i{width:12px;height:12px;border-radius:4px;display:inline-block}
 .cg-code{display:inline-block;color:#fff;border-radius:6px;padding:0 6px;font-size:12px;margin-inline-end:4px}
 @media(min-width:760px){.cg-grid{gap:6px}.cg-d{min-height:96px;padding:6px;overflow:visible}.cg-n small{display:inline}.cg-ev{font-size:11.5px;padding:4px 6px}.cg-ev span,.cg-ev small{display:block}.cg-ev small{opacity:.85;font-size:10px}.cg-t{font-size:11px}}
@@ -1227,16 +1227,17 @@ function calH(){lFetch();if(!LCAL)return lHero('تقويم التدريب','خط
  `<div class="lx-chips">${LMON.map(m=>`<button class="${mo==m?'on':''}" onclick="S.lmo='${m}';R()">${m}<i>${SS.filter(x=>x.mo==m).length}</i></button>`).join('')}</div>`+
  calGrid(mi,list)+
  `<h3 class="section-title">جلسات ${mo} 2027</h3>`+
- (list.map(x=>{const dt=lDate(x.d);return `<article class="lx-ses" style="border-inline-start:4px solid ${pCol(x.id)}"><div class="lx-date"><b>${dt.d}</b><small>${dt.m}</small></div><div class="lx-body"><h4><span class="cg-code" style="background:${pCol(x.id)}">${E(x.id||'')}</span> ${E(x.t)}</h4><div class="lx-tags">${x.lv&&x.lv!='—'?`<span>${E(x.lv)}</span>`:''}<span>${x.n} ${x.n>2?'أيام':x.n==2?'يومان':'يوم'}</span>${x.nt?`<span class="gold">${E(x.nt)}</span>`:''}</div><p>📅 ${E(x.days)} &nbsp;·&nbsp; 🕙 ${E(x.tm||'')}</p>${isEmpU()?'':`<p class="m">👥 ${E(x.aud||'')}</p>`}${trBadge(x.tr)}</div></article>`}).join('')||'<div class="card"><p class="m">'+(isEmpU()?'لا توجد مواعيد لوظيفتك في هذا الشهر.':'لا توجد جلسات في هذا الشهر.')+'</p></div>')+
+ (list.map(x=>{const dt=lDate(x.d);return `<article class="lx-ses" style="border-inline-start:4px solid ${pCol(x.id)}"><div class="lx-date"><b>${dt.d}</b><small>${dt.m}</small></div><div class="lx-body"><h4><span class="cg-code" style="background:${pCol(x.id)};color:${pFg(x.id)}">${E(x.id||'')}</span> ${E(x.t)}</h4><div class="lx-tags">${x.lv&&x.lv!='—'?`<span>${E(x.lv)}</span>`:''}<span>${x.n} ${x.n>2?'أيام':x.n==2?'يومان':'يوم'}</span>${x.nt?`<span class="gold">${E(x.nt)}</span>`:''}</div><p>📅 ${E(x.days)} &nbsp;·&nbsp; 🕙 ${E(x.tm||'')}</p>${isEmpU()?'':`<p class="m">👥 ${E(x.aud||'')}</p>`}${trBadge(x.tr)}</div></article>`}).join('')||'<div class="card"><p class="m">'+(isEmpU()?'لا توجد مواعيد لوظيفتك في هذا الشهر.':'لا توجد جلسات في هذا الشهر.')+'</p></div>')+
  `<p class="m" style="font-size:12px;margin-top:8px">مواعيد عيدي الفطر والأضحى تقديرية وقابلة للتعديل وفق الإعلان الرسمي. الجمعة والسبت عطلة أسبوعية، ومن يوم 1 إلى 10 من كل شهر إجازة.</p>`}
-const PCOL={'01':'#41598a','02':'#b8975a','03':'#9a6470','04':'#6f86b3','05':'#2a3b63','06':'#7d8aa6'};
-function pCol(id){return PCOL[id]||'#41598a'}
+const PCOL={'01':'#2f6db5','02':'#c2a45e','03':'#b4536a','04':'#2f8f83','05':'#7b5cc4','06':'#5f8f2f'};
+function pCol(id){return PCOL[id]||'#2f6db5'}
+function pFg(id){return id=='02'?'#1d2840':'#fff'}
 const CHOL={'1-7':'عيد الميلاد','1-25':'عيد الشرطة','3-9':'عيد الفطر*','3-10':'عيد الفطر*','3-11':'عيد الفطر*','4-25':'تحرير سيناء','5-1':'عيد العمال','5-3':'شم النسيم','5-15':'وقفة عرفات*','5-16':'عيد الأضحى*','5-17':'عيد الأضحى*','5-18':'عيد الأضحى*','5-19':'عيد الأضحى*','6-30':'30 يونيو'};
 function calGrid(mi,list){const m=mi+1,n=new Date(2027,m,0).getDate(),DN=['السبت','الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'],first=(new Date(2027,mi,1).getDay()+1)%7;
  const evs=list.map(x=>{const ds=(String(x.days).match(/\d+/g)||[]).map(Number).filter(d=>d>=1&&d<=31);return{x,ds:ds.length?ds:[new Date(x.d+'T00:00:00').getDate()]}});
  const td=new Date();let c=DN.map(d=>`<div class="cg-dn">${d}</div>`).join('')+'<div class="cg-d cg-e"></div>'.repeat(first);
  for(let d=1;d<=n;d++){const w=(new Date(2027,mi,d).getDay()+1)%7,hol=CHOL[m+'-'+d],off=d<=10,we=w==0||w==6,isT=td.getFullYear()==2027&&td.getMonth()==mi&&td.getDate()==d;
-  const ev=evs.filter(e=>e.ds.includes(d)).map(e=>`<div class="cg-ev" style="background:${pCol(e.x.id)}" title="${E(e.x.t)}"><b>${E(e.x.id||'')}</b><span>${E(e.x.t)}</span>${e.ds.length>1?`<small>اليوم ${e.ds.indexOf(d)+1} من ${e.ds.length}</small>`:''}</div>`).join('');
+  const ev=evs.filter(e=>e.ds.includes(d)).map(e=>`<div class="cg-ev" style="background:${pCol(e.x.id)};color:${pFg(e.x.id)}" title="${E(e.x.t)}"><b>${E(e.x.id||'')}</b><span>${E(e.x.t)}</span>${e.ds.length>1?`<small>اليوم ${e.ds.indexOf(d)+1} من ${e.ds.length}</small>`:''}</div>`).join('');
   c+=`<div class="cg-d${off?' cg-off':''}${we&&!off?' cg-we':''}${hol?' cg-hol':''}${isT?' cg-today':''}"><div class="cg-n"><b>${d}</b><small>${DN[w]}</small></div>${off&&d==1?'<div class="cg-t">إجازة</div>':''}${hol?`<div class="cg-t">${hol}</div>`:''}${ev}</div>`}
  const pr=[...new Set(list.map(x=>x.id))];
  return `<div class="cg-wrap"><div class="cg-grid">${c}</div>${pr.length?`<div class="cg-leg">${pr.map(id=>{const x=list.find(y=>y.id==id);return `<span><i style="background:${pCol(id)}"></i>${E(id)} ${E(x.t)}</span>`}).join('')}</div>`:''}</div>`}
