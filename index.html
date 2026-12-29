@@ -654,6 +654,22 @@ html.en [style*="text-align:right"]{text-align:left!important}
 .bottom-nav button>span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .section-title{color:var(--navy)!important}:root[data-theme="dark"] .section-title{color:var(--t)!important}
 .lx-hero{background:linear-gradient(135deg,#1b3a5e 0%,#284f7a 60%,#36628f 100%)!important}
+</style><style id="sm-css">
+.sm{background:var(--c);border:1px solid var(--b);border-radius:18px;padding:14px 12px;margin:6px 0 16px}
+.sm-hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.sm-hd b{font-size:16px}
+.sm-now{font-size:12px;color:#e3b653;background:rgba(227,182,83,.14);border:1px solid rgba(227,182,83,.35);border-radius:30px;padding:3px 10px;font-weight:700}
+.sm-ring{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin:12px 0 4px}
+.sm-ring div{text-align:center;font-size:9.5px;color:var(--m)}.sm-ring i{display:block;height:28px;border-radius:7px;margin-bottom:3px;opacity:.88}
+.sm-ring .cur i{outline:2px solid #e3b653;outline-offset:1px}
+.sm-tl{position:relative;padding-right:20px;margin-top:12px}.sm-tl:before{content:'';position:absolute;right:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--g),#e3b653)}
+.sm-st{position:relative;background:rgba(255,255,255,.03);border:1px solid var(--b);border-radius:14px;padding:10px 12px;margin-bottom:9px}
+.sm-st:before{content:'';position:absolute;right:-18px;top:16px;width:10px;height:10px;border-radius:50%;background:var(--k);box-shadow:0 0 0 3px var(--c)}
+.sm-st.cur{border-color:rgba(227,182,83,.6)}
+.sm-r{display:flex;align-items:center;gap:9px}.sm-ic{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;flex:none;background:color-mix(in srgb,var(--k) 22%,transparent)}
+.sm-mo{font-size:11px;font-weight:700;color:var(--k)}.sm-t{font-size:14.5px;font-weight:800}
+.sm-d{color:var(--m);font-size:12.5px;margin:6px 0 0;line-height:1.7}
+.sm-ep{display:inline-flex;gap:5px;margin-top:8px;background:rgba(79,195,247,.12);color:var(--g);border:1px solid var(--b);border-radius:30px;padding:4px 11px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+.sm-tag{font-size:10px;background:rgba(227,182,83,.18);color:#e3b653;border-radius:20px;padding:2px 8px;margin-right:auto}
 </style></head><body><div id="app"></div>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
@@ -1270,11 +1286,27 @@ function mentH(){const st=[['🗣️','اسأل مديرك المباشر','عن
  `<h3 class="section-title">إزاي تبدأ؟</h3><div class="mt-steps">${st.map((x,i)=>`<div class="card mt-st"><em>${i+1}</em><span>${x[0]}</span><b>${x[1]}</b><small>${x[2]}</small></div>`).join('')}</div>`+
  `<h3 class="section-title">أمثلة لدورات ممكن تسأل عنها</h3><div class="mt-ex">${ex.map(x=>`<div class="card"><b>${x[0]}</b><small>${x[1]}</small></div>`).join('')}</div>`+
  `<a class="b mt-go" href="${MENTOR_URL}" target="_blank" rel="noopener" onclick="return openMentor()">ادخل منصة المنتور ↗</a><p class="mt-note">الدورات المناسبة لكل وظيفة بتتحدد بالاتفاق مع المدير المباشر وإدارة التدريب والتطوير.</p>`}
+function seasonMapH(){const MO=['ينا','فبر','مار','أبر','ماي','يون','يول','أغس','سبت','أكت','نوف','ديس'];
+const O=[{m:[0],t:'التقليم والتسميد العضوي',mt:'يناير',i:'✂️',k:'#7fb069',d:'إزالة السعف اليابس وتنظيف النخلة، وإضافة السماد العضوي للموسم الجديد.'},
+{m:[1],t:'ظهور الطلع وتجهيز اللقاح',mt:'فبراير',i:'🌼',k:'#c9a227',d:'متابعة خروج الطلع، وتجهيز حبوب اللقاح من الذكور.'},
+{m:[2,3],t:'التلقيح',mt:'مارس – أبريل',i:'🌾',k:'#e3b653',d:'تلقيح الطلع في الوقت المناسب لضمان العقد.'},
+{m:[4],t:'الخف (الخصي والتطويش)',mt:'مايو',i:'🌿',k:'#4fc3f7',d:'تقليل الشماريخ على السباطة عشان الثمار تكبر، والخف الجائر بيعمل جفاف للثمار.',ep:'thinning',et:'الحلقة 2: الخصي والتطويش'},
+{m:[4,5],t:'التقويس والتربيط',mt:'مايو – يونيو',i:'🪢',k:'#29b6f6',d:'تدلية السباطة بين السعف وربطها في جريدة قوية بخيط التربيط.',ep:'bending',et:'الحلقة 3: التقويس'},
+{m:[6],t:'التكييس بالشبك',mt:'يوليو',i:'🧺',k:'#8ecae6',d:'تغطية السبايط بالشبك لحماية الثمار.'},
+{m:[7],t:'حصاد البرحي',mt:'أغسطس',i:'🟡',k:'#f4a259',d:'بداية الحصاد بالبرحي.'},
+{m:[8,9],t:'حصاد المجدول',mt:'سبتمبر – أكتوبر',i:'🟤',k:'#c0703a',d:'عز موسم حصاد المجدول.'},
+{m:[10,11],t:'آخر الحصاد والخدمة الشتوية',mt:'نوفمبر – ديسمبر',i:'❄️',k:'#90a4ae',d:'استكمال الحصاد والتجهيز للموسم الجاي.'},
+{m:[0,1,2,3,4,5,6,7,8,9,10,11],t:'ري وتسميد ومتابعة السوسة',mt:'طول السنة',i:'💧',k:'#5aa9e6',d:'برنامج ري وتسميد مستمر، ومتابعة دورية لسوسة النخيل الحمراء.',all:1},
+{m:[],t:'تقليع الفسائل',mt:'حسب خطة المزرعة',i:'🌱',k:'#9ccc65',d:'فصل الفسيلة عن الأم بعد ما تكوّن جذور مناسبة، بأداة حادة ونظيفة.',ep:'offshoots',et:'الحلقة 1: تقليع الفسائل',all:1}];
+const n=new Date().getMonth(),cur=O.filter(o=>!o.all&&o.m.includes(n));
+return `<section class="sm"><div class="sm-hd"><b>🗓️ خريطة العمليات الفنية خلال الموسم</b><span class="sm-now">📍 دلوقتي: ${cur.map(o=>o.t).join(' و')}</span></div>
+<div class="sm-ring">${MO.map((m,i)=>{const os=O.filter(o=>!o.all&&o.m.includes(i));const bg=os.length>1?`linear-gradient(180deg,${os[0].k} 50%,${os[1].k} 50%)`:(os[0]?os[0].k:'#12263a');return `<div class="${i==n?'cur':''}"><i style="background:${bg}"></i>${m}</div>`}).join('')}</div>
+<div class="sm-tl">${O.map(o=>{const c=!o.all&&o.m.includes(n);return `<div class="sm-st ${c?'cur':''}" style="--k:${o.k}"><div class="sm-r"><div class="sm-ic">${o.i}</div><div><div class="sm-mo">${o.mt}</div><div class="sm-t">${o.t}</div></div>${c?'<span class="sm-tag">دلوقتي</span>':''}</div><p class="sm-d">${o.d}</p>${o.ep?`<button class="sm-ep" onclick="playVid('${o.ep}')">▶ ${o.et}</button>`:''}</div>`}).join('')}</div></section>`}
 function vidH(){const f=S.vc||'all',cats=VCATS.filter(c=>f=='all'||f==c[0]);
  return lHero('فيديوهات تدريبية','مراجعة سريعة في أقل من دقيقة · '+VIDS.length+' فيديوهات')+
  `<div class="tabs vx-tabs"><button class="${f=='all'?'on':''}" onclick="S.vc='all';R()">الكل</button>${VCATS.map(c=>`<button class="${f==c[0]?'on':''}" onclick="S.vc='${c[0]}';R()">${c[1]}</button>`).join('')}</div>`+
  (f=='all'?recapH():'')+
- cats.map(c=>{const vs=VIDS.filter(v=>v.c==c[0]);return `<section class="vx-sec"><h3 class="section-title vx-h"><span>${c[2]}</span>${c[3]||c[1]}<small>${vs.length} ${vs.length>2?'فيديوهات':'فيديو'}</small></h3><div class="vx-grid">${vs.map(vxCard).join('')}</div></section>`}).join('')}
+ cats.map(c=>{const vs=VIDS.filter(v=>v.c==c[0]);return (c[0]=='t'?seasonMapH():'')+`<section class="vx-sec"><h3 class="section-title vx-h"><span>${c[2]}</span>${c[3]||c[1]}<small>${vs.length} ${vs.length>2?'فيديوهات':'فيديو'}</small></h3><div class="vx-grid">${vs.map(vxCard).join('')}</div></section>`}).join('')}
 function playVid(k){const v=[RECAP,...VIDS].find(x=>x.k==k);if(!v)return;S.m=`<div class="modal vx-m" onclick="if(event.target==this){S.m='';R()}"><div class="vx-box"><div class="lx-pvh"><b>${E(v.t)}</b><button class="ib" onclick="S.m='';R()" aria-label="إغلاق">✕</button></div><video controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false" src="vid/${k}.mp4" poster="vid/${k}.jpg" controls autoplay playsinline preload="metadata"></video></div></div>`;R()}
 
 
