@@ -815,8 +815,8 @@ stok(r.token);mc(r.must_change);$('#app').innerHTML=SKEL;await load();S.tab='rep
 async function logout(){try{await rpc('app_logout',{p_token:S.t})}catch(e){}stok('');mc(0);S.u=null;S.c=null;S.m='';db=null;R()}
 async function verify(){const n=$('#vn').value.trim();if(!n)return;try{const r=await rpc('app_verify_cert',{p_no:n});$('#vr').innerHTML=r.found?`<b class="ok">شهادة صحيحة:</b> ${E(r.name)}، ${E(r.course)}، ${r.score}%، ${r.date}`:'<b class="er">رقم الشهادة غير موجود</b>'}catch(e){$('#vr').textContent='تعذر الاتصال'}}
 var loginH=()=>`<div class="lgx"><div class="brand"><img src="${MARK}" alt="شعار Linah Farms"><b>Linah Training</b></div><div class="tagline"><small>LINAH TRAINING</small><h1>نتعلم اليوم<br>لنصنع جودة الغد</h1><p>منصة لينة ترينينج للتدريب والتطوير</p></div>${installH()}<div class="lg"><div class="card"><label for="code">كود الموظف</label><input id="code" placeholder="أدخل كودك الوظيفي" autocomplete="username" onkeydown="event.key=='Enter'&&$('#pin').focus()"><label for="pin">الرقم السري</label><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" onkeydown="event.key=='Enter'&&login()"><button class="b" id="lb" onclick="login()">تسجيل الدخول</button><p class="m">أول مرة؟ الرقم السري المبدئي يسلّمه لك المشرف.</p></div></div><p class="story">منذ عام 1997 تزرع لينة فارمز الصحراء في الواحات البحرية لتنتج تمور مجدول عالية الجودة، وبفريقنا نواصل الرحلة من الزراعة إلى التعبئة والتصدير.</p></div>`;
-var head=()=>`<header><span class="lp"><img src="${LOCKUP}" alt="Linah Farms" height="34" style="display:block"></span><b>لينة ترينينج</b><button class="ib ib-dl" onclick="${isStandalone()?'shareApp()':'doInstall()'}" aria-label="${isStandalone()?'مشاركة التطبيق':'تنزيل التطبيق'}">${isStandalone()?'⇪':'⬇'}</button><button class="ib" onclick="setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark')" aria-label="المظهر">${ICO.moon}</button><button class="ib" onclick="pinF()" aria-label="الرقم السري">${ICO.key}</button><button class="ib" onclick="logout()" aria-label="خروج">${ICO.logout}</button></header>`;
-function empPageH(){return ({home:homeH,courses:coursesH,news:newsPageH,tips:tipsH,profile:profileH,cal:calH,guide:guideH,vid:vidH,ment:mentH,about:aboutH,prog:progH}[S.etab||'courses'])()}
+var head=()=>`<header><span class="lp"><img src="${LOCKUP}" alt="Linah Farms" height="34" style="display:block"></span><b>لينة ترينينج</b><button class="ib ib-dl" onclick="${isStandalone()?'shareApp()':'doInstall()'}" aria-label="${isStandalone()?'مشاركة التطبيق':'تنزيل التطبيق'}">${isStandalone()?'⇪':'⬇'}</button><button class="ib" onclick="openSearch()" aria-label="بحث">🔍</button><button class="ib" onclick="setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark')" aria-label="المظهر">${ICO.moon}</button><button class="ib" onclick="pinF()" aria-label="الرقم السري">${ICO.key}</button><button class="ib" onclick="logout()" aria-label="خروج">${ICO.logout}</button></header>`;
+function empPageH(){return ({home:homeH,courses:coursesH,news:newsPageH,tips:tipsH,profile:profileH,cal:calH,guide:guideH,vid:vidH,ment:mentH,about:aboutH,prog:progH,dict:dictH}[S.etab||'courses'])()}
 function newsH(){return ''}
  function newsForm(){form('نشر خبر جديد',[['title','العنوان','text'],['body','النص','area'],['img','صورة (اختياري)','img']],{title:'',body:'',img:''},
 async x=>{let img=x.img;if(img){img=await shrinkImg(img)}const r=await rpc('app_add_news',{p_token:S.t,p_title:x.title,p_body:x.body,p_image:img||null});return r.ok?0:'تعذر النشر'})}
@@ -840,7 +840,7 @@ function homeH(){
   ${nx?`<h3 class="section-title">تابع تعلمك</h3>${courseCard(nx[0],nx[1])}<button class="b o" style="width:100%" onclick="goEmpTab('courses')">عرض كل دوراتي (${a.length})</button>`:''}
   ${homeNewsH()}`;
 }
-function goEmpTab(tab){if(!['courses','cal','guide','profile','news','about','vid','prog','ment'].includes(tab))tab='courses';S.c=null;S.ex=null;S.etab=tab;try{R();window.scrollTo(0,0)}catch(e){console.error('Navigation error',e);toast('تعذر فتح الصفحة، حدّث التطبيق وحاول مرة أخرى')}return false}
+function goEmpTab(tab){if(!['courses','cal','guide','profile','news','about','vid','prog','ment','dict'].includes(tab))tab='courses';S.c=null;S.ex=null;S.etab=tab;try{R();window.scrollTo(0,0)}catch(e){console.error('Navigation error',e);toast('تعذر فتح الصفحة، حدّث التطبيق وحاول مرة أخرى')}return false}
 function openC(id){S.c=id;S.ex=null;try{const seen=JSON.parse(localStorage.getItem(seenKey())||'{}');seen[id]=1;localStorage.setItem(seenKey(),JSON.stringify(seen))}catch(e){}R();scrollTo(0,0)}
 function courseH(){const c=(db.all||db.c).find(x=>x.id==S.c),io=introOf(c);
 return`<button class="b s o" onclick="S.c=null;S.ex=null;R()">رجوع</button><section class="card"><h2>${E(c.t)}</h2><p class="m">نوع الدورة: <span class="chip cat-${catOf(c.t)}">${CAT_L[catOf(c.t)]}</span></p>${trBadge(trainerOf(c))}${io?`<p>${E(io)}</p>`:''}${c.obj?`<h4>أهداف الدورة</h4><ul>${c.obj.split('\n').filter(Boolean).map(x=>`<li>${E(x)}</li>`).join('')}</ul>`:''}</section>
@@ -882,7 +882,7 @@ const gj=jobOf(u)||'—';(gJ[gj]=gJ[gj]||[]).push(cp);const gd=u.dept||'—';(gD
 const since=u.since?new Date(u.since).getTime():0;if(since&&(Date.now()-since)/864e5>=30&&miss)ovn++});
 const bars=m=>Object.entries(m).sort((a,b)=>b[1].length-a[1].length).slice(0,6).map(([g,v])=>`<div class="row"><span>${E(g)} <span class="m">(${v.length})</span></span><div class="bar"><i style="width:${avg(v)}%"></i></div><b>${avg(v)}%</b></div>`).join('')||'<p class="m">لا بيانات بعد.</p>';
 const rows=db.c.map(c=>{const a=agg[c.id]||{n:0,done:0,sum:0};return `<div class="row" style="display:block;text-align:right"><div style="font-size:13px;line-height:1.5">${E(c.t)}</div><div class="m" style="margin-top:2px">${a.n} مؤهل · ${a.done} أنجز · <b>${a.n?Math.round(a.sum/a.n):0}%</b></div></div>`}).join('');
-return `<h3 class="section-title">لوحة المؤشرات</h3><div class="kp">${k('الموظفون',em.length)}${k('الدورات',db.c.length)}${k('متوسط الإتمام',(cnt?Math.round(sumCp/cnt):0)+'%')}${k('دورات مكتملة','<span style="font-size:18px">'+done+'/'+req+'</span>')}${k('متوسط الدرجات',avg(ats)+'%')}${k('متأخرون',ovn)}</div><h3>حسب الوظيفة</h3><div class="card">${bars(gJ)}</div><h3>حسب الإدارة</h3><div class="card">${bars(gD)}</div><h3>ملخص الدورات</h3><div class="card">${rows||'<p class="m">لا بيانات بعد.</p>'}</div><div class="row noprint"><button class="b" onclick="xcsv()">تصدير Excel (CSV)</button><button class="b o" onclick="print()">طباعة PDF</button></div>`}
+return `<h3 class="section-title">لوحة المؤشرات</h3><div class="kp">${k('الموظفون',em.length)}${k('الدورات',db.c.length)}${k('متوسط الإتمام',(cnt?Math.round(sumCp/cnt):0)+'%')}${k('دورات مكتملة','<span style="font-size:18px">'+done+'/'+req+'</span>')}${k('متوسط الدرجات',avg(ats)+'%')}${k('متأخرون',ovn)}</div><h3>حسب الوظيفة</h3><div class="card">${bars(gJ)}</div><h3>حسب الإدارة</h3><div class="card">${bars(gD)}</div><h3>ملخص الدورات</h3><div class="card">${rows||'<p class="m">لا بيانات بعد.</p>'}</div><div class="row noprint"><button class="b" onclick="fullExport()">⬇ تصدير التقرير الكامل Excel</button><button class="b o" onclick="print()">طباعة PDF</button></div>`+grpH()}
 async function xcsv(){
   const r=[['الكود','الاسم','الوظيفة','الإدارة','مكان العمل','الحالة','نسبة الإتمام'],...emps().map(u=>[u.code,u.name,jobOf(u),u.dept,u.workplace||'',stat(u),comp(u)+'%'])];
   const csv='\ufeff'+r.map(x=>x.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
@@ -954,8 +954,8 @@ function del(k,id,label){confirmBox(`هل تريد حذف "${label||id}"؟ لا 
 async function delReal(k,id){
 try{const r=k=='u'?await rpc('app_delete_employee',{p_token:S.t,p_code:id}):await rpc('app_delete_course',{p_token:S.t,p_course:id});
 if(!r.ok)return toast(r.error=='self'?'لا يمكنك حذف حسابك':r.error=='last_admin'?'لا يمكن حذف آخر Admin':'تعذر الحذف');await load();R();toast('تم الحذف')}catch(e){toast('تعذر الحذف')}}
-function adminH(){const T=S.u.role=='Trainer'?[['rep','التقارير'],['crs','الدورات'],['prog','البرامج'],['cal','الكالندر'],['guide','الدليل'],['vid','فيديوهات'],['post','المنشورات']]:[['rep','التقارير'],['emp','العاملون'],['crs','الدورات'],['prog','البرامج'],['cal','الكالندر'],['guide','الدليل'],['vid','فيديوهات'],['fbk','الملاحظات'],['post','المنشورات'],...(S.u.role=='Admin'?[['sec','الأمان']]:[])];if(!T.some(t=>t[0]==S.tab))S.tab=T[0][0];
-return (S.tab=='mine'?'':`<p class="mine-note">${E(S.u.name)} · ${S.u.role}</p>`)+({mine:coursesH,rep:repH,emp:empH,crs:crsH,cer:cerH,fbk:fbkH,att:attH,sec:secH,post:postAdmH,news:newsH,tips:tipsH,cal:calH,guide:guideH,lib:libH,vid:vidH,ment:mentH,prog:progH}[S.tab])()}
+function adminH(){const T=S.u.role=='Trainer'?[['rep','التقارير'],['crs','الدورات'],['prog','البرامج'],['cal','الكالندر'],['guide','الدليل'],['vid','فيديوهات'],['post','المنشورات']]:[['rep','التقارير'],['emp','العاملون'],['crs','الدورات'],['prog','البرامج'],['cal','الكالندر'],['guide','الدليل'],['vid','فيديوهات'],['fbk','الملاحظات'],['post','المنشورات'],...(S.u.role=='Admin'?[['sec','الأمان']]:[])];if(!T.some(t=>t[0]==S.tab)&&S.tab!='dict')S.tab=T[0][0];
+return (S.tab=='mine'?'':`<p class="mine-note">${E(S.u.name)} · ${S.u.role}</p>`)+({mine:coursesH,rep:repH,emp:empH,crs:crsH,cer:cerH,fbk:fbkH,att:attH,sec:secH,post:postAdmH,news:newsH,tips:tipsH,cal:calH,guide:guideH,lib:libH,vid:vidH,ment:mentH,prog:progH,dict:dictH}[S.tab])()}
 let NAV_GUARD=false,NAV_EXIT=0;
 function navSync(){if(S.u&&!NAV_GUARD){try{history.pushState({g:1},'')}catch(e){}NAV_GUARD=true}}
 window.addEventListener('popstate',()=>{if(!S.u)return;const emp=S.u.role=='Employee';
@@ -1286,6 +1286,74 @@ function mentH(){const st=[['🗣️','اسأل مديرك المباشر','عن
  `<h3 class="section-title">إزاي تبدأ؟</h3><div class="mt-steps">${st.map((x,i)=>`<div class="card mt-st"><em>${i+1}</em><span>${x[0]}</span><b>${x[1]}</b><small>${x[2]}</small></div>`).join('')}</div>`+
  `<h3 class="section-title">أمثلة لدورات ممكن تسأل عنها</h3><div class="mt-ex">${ex.map(x=>`<div class="card"><b>${x[0]}</b><small>${x[1]}</small></div>`).join('')}</div>`+
  `<a class="b mt-go" href="${MENTOR_URL}" target="_blank" rel="noopener" onclick="return openMentor()">ادخل منصة المنتور ↗</a><p class="mt-note">الدورات المناسبة لكل وظيفة بتتحدد بالاتفاق مع المدير المباشر وإدارة التدريب والتطوير.</p>`}
+
+/* ---------- لوحة الإدارة: تقارير مجمعة وتصدير Excel كامل ---------- */
+function grpH(){try{return grpH0()}catch(e){console.error(e);return ''}}
+function grpH0(){const r=gbRows();return `<h3 class="section-title">تقارير تفصيلية</h3><div class="fchips noprint">${GBS.map(g=>`<button class="fc ${GB==g[0]?'on':''}" onclick="setGB('${g[0]}')">${g[1]}</button>`).join('')}</div><div class="card"><div class="sc"><table><tr>${r.H.map(x=>'<th>'+E(x)).join('')}</tr>${r.R.map(x=>'<tr>'+x.map(v=>'<td>'+E(v)).join('')+'</tr>').join('')||'<tr><td>لا بيانات</tr>'}</table></div><div class="row noprint" style="margin-top:10px"><button class="b o" onclick="gbExport()">تصدير الجدول ده Excel</button></div></div>`}
+function xlsxBook(sheets,name){if(!window.XLSX){xlsxOut(sheets[0].rows,name);return}const wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:true}]};sheets.forEach(s=>{const ws=XLSX.utils.aoa_to_sheet(s.rows);ws['!cols']=s.rows[0].map((_,i)=>({wch:Math.min(45,Math.max(10,...s.rows.map(r=>String(r[i]==null?'':r[i]).length+2)))}));XLSX.utils.book_append_sheet(wb,ws,s.n.slice(0,31))});XLSX.writeFile(wb,name+'.xlsx')}
+function fullExport(){try{const d=new Date().toISOString().slice(0,10),em=emps().filter(u=>avail(u).length),ss=em.map(stRow);
+ const sum=[['المؤشر','القيمة'],['تاريخ التقرير',d],['عدد الموظفين',em.length],['عدد الدورات',db.c.length],['متوسط الإتمام %',avg(ss.map(s=>s.cp))],['دورات مكتملة',ss.reduce((t,s)=>t+s.pl.d,0)],['دورات مطلوبة',ss.reduce((t,s)=>t+s.pl.a.length,0)],['متوسط الدرجات %',(()=>{const x=ss.map(s=>s.sc).filter(v=>v!=null);return x.length?avg(x):''})()],['موظفون متأخرون',ss.filter(s=>s.ov).length]];
+ const sh=[{n:'الملخص',rows:sum}],keep=GB;
+ [['emp','الموظفين'],['dept','حسب الإدارة'],['job','حسب الوظيفة'],['workplace','حسب الموقع']].forEach(([g,n])=>{GB=g;const r=gbRows();sh.push({n,rows:[r.H,...r.R]})});GB=keep;
+ const cr=[['الدورة','عدد المؤهلين','أنجزوا','متوسط الإتمام %']];db.c.forEach(c=>{const us=em.filter(u=>avail(u).some(x=>x.id==c.id));const ps=us.map(u=>pc(u.code,c));cr.push([c.t,us.length,ps.filter(p=>p==100).length,ps.length?avg(ps):''])});sh.push({n:'الدورات',rows:cr});
+ xlsxBook(sh,'تقرير التدريب الكامل - '+d);toast('تم تصدير التقرير')}catch(e){console.error(e);toast('تعذر التصدير')}}
+
+/* ---------- قاموس مصطلحات النخيل ---------- */
+const DICT=[
+['أجزاء النخلة','🌴',[
+ ['الجذع','الساق الرئيسية للنخلة، وبيشيل التاج فوق.'],
+ ['التاج','مجموعة الجريد الأخضر في قمة النخلة.'],
+ ['القلب (الجمّارة)','القمة النامية في وسط التاج، ومنها بيطلع الجريد الجديد.'],
+ ['الجريدة','العرق الوسطاني اللي شايل السعف.'],
+ ['السعف','الوريقات اللي على الجريدة.'],
+ ['الكرناف','قاعدة الجريدة العريضة اللي بتفضل لازقة في الجذع بعد قطعها.'],
+ ['الليف','النسيج الشبكي اللي حوالين قواعد الجريد.'],
+ ['الشوك','الأشواك اللي عند قاعدة الجريدة.'],
+ ['الجذور','بتثبّت النخلة وبتمتص المية والعناصر الغذائية.'],
+ ['الفسيلة','نمو جانبي عند قاعدة الجذع، ليه جذور، وبيحمل نفس صفات الأم.'],
+ ['الراكوب','فسيلة طالعة عالي على الجذع، ومن غير جذور خاصة بيها.']]],
+['الطلع والثمار','🌼',[
+ ['الطلع','النورة الزهرية للنخلة، بتطلع مقفولة جوه غلاف.'],
+ ['الجُف (الكافور)','الغلاف الخارجي اللي بيحمي الطلع قبل ما ينشق.'],
+ ['النخلة الذكر','مصدر حبوب اللقاح، وفي المزرعة بنستخدم الغنامي.'],
+ ['حبوب اللقاح','بتتجمع من طلع الذكر وبتُستخدم في تلقيح الإناث.'],
+ ['السباطة','الحامل الثمري كله بالشماريخ والثمار.'],
+ ['العرجون','الساق الرئيسية للسباطة اللي متعلقة منها الشماريخ.'],
+ ['الشمراخ','الفرع الرفيع في السباطة اللي شايل الثمار.']]],
+['العمليات الفنية','🛠️',[
+ ['التقليم','إزالة السعف اليابس والشوك وتنظيف النخلة.'],
+ ['التلقيح','نقل حبوب اللقاح للطلع المؤنث لضمان العقد.'],
+ ['الخف','تقليل الحمل على النخلة أو السباطة عشان الثمار تكبر، والخف الجائر بيعمل جفاف للثمار.'],
+ ['الخصي','شيل عدد من الشماريخ من وسط السباطة.'],
+ ['التطويش','تقصير أطراف الشماريخ.'],
+ ['التقويس','تدلية السباطة بين السعف وربطها في جريدة قوية بخيط التربيط.'],
+ ['التكييس','تغطية السباطة بالشبك لحمايتها.'],
+ ['تقليع الفسائل','فصل الفسيلة عن الأم بعد ما تكوّن جذور، بأداة حادة ونظيفة.']]],
+['الأصناف والجودة','⭐',[
+ ['المجدول','الصنف الرئيسي في المزرعة، وبيتميّز بحجم الثمرة الكبير.'],
+ ['البرحي','صنف بيتحصد بدري، ومعروف بثماره الصفرا.'],
+ ['الغنامي','صنف ذكر بنستخدم لقاحه في التلقيح.'],
+ ['درجات المجدول','Small – Medium – Large – Jumbo – Super Jumbo.']]],
+['الآفات','🐞',[
+ ['سوسة النخيل الحمراء','أخطر آفة على النخيل، يرقاتها بتتغذى جوه الجذع، وبتحتاج متابعة دورية.']]]];
+function dictCardH(){const n=DICT.reduce((t,g)=>t+g[2].length,0);return `<section class="sm" style="display:flex;align-items:center;gap:12px;cursor:pointer" onclick="openDict()"><div style="font-size:30px">📖</div><div style="flex:1"><b style="font-size:15.5px">قاموس مصطلحات النخيل</b><div class="m" style="font-size:12.5px">${n} مصطلح: أجزاء النخلة، والثمار، والعمليات الفنية</div></div><span style="color:var(--g);font-weight:700">فتح ←</span></section>`}
+function openDict(){S.dq=S.dq||'';if(S.u.role=='Employee')goEmpTab('dict');else{S.c=null;S.ex=null;S.tab='dict';R();window.scrollTo(0,0)}}
+function dictH(){const q=(S.dq||'').trim();const n=DICT.reduce((t,g)=>t+g[2].length,0);
+ return lHero('📖 قاموس مصطلحات النخيل',n+' مصطلح بالمعنى المستخدم في لينة فارمز')+`<div class="noprint" style="margin:0 0 12px"><input id="dq" aria-label="بحث في القاموس" placeholder="دوّر على مصطلح…" value="${E(q)}" oninput="S.dq=this.value;$('#dlist').innerHTML=dictList()" style="width:100%"></div><div id="dlist">${dictList()}</div><button class="b o" style="width:100%;margin-top:6px" onclick="${S.u.role=='Employee'?"goEmpTab('vid')":"S.tab='vid';R()"}">← رجوع للفيديوهات</button>`}
+function dictList(){const q=nrm(S.dq||'');const out=DICT.map(([g,ic,ts])=>{const f=ts.filter(t=>!q||nrm(t[0]+' '+t[1]).includes(q));return f.length?`<h3 class="section-title">${ic} ${g}</h3><div class="card">${f.map(t=>`<div class="row" style="display:block;text-align:right;padding:9px 0;border-bottom:1px solid var(--b)"><b style="color:var(--g)">${E(t[0])}</b><div style="font-size:13.5px;margin-top:2px">${E(t[1])}</div></div>`).join('')}</div>`:''}).join('');return out||'<p class="m" style="text-align:center">مفيش مصطلح بالكلمة دي.</p>'}
+
+/* ---------- بحث شامل ---------- */
+function nrm(s){return String(s||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\u064B-\u0652]/g,'').trim()}
+function openSearch(){S.sq='';S.m=`<div class="modal" onclick="if(event.target==this){S.m='';R()}"><div class="card" style="max-width:520px;margin:60px auto;max-height:80vh;overflow:auto"><div style="display:flex;gap:8px;align-items:center"><input id="sq" aria-label="بحث" placeholder="دوّر على دورة، فيديو، مصطلح…" oninput="S.sq=this.value;$('#sres').innerHTML=searchRes()" style="flex:1"><button class="ib" onclick="S.m='';R()" aria-label="إغلاق">✕</button></div><div id="sres" style="margin-top:10px"><p class="m">اكتب كلمة للبحث.</p></div></div></div>`;R();setTimeout(()=>{const i=$('#sq');if(i)i.focus()},50)}
+function searchRes(){const q=nrm(S.sq);if(q.length<2)return '<p class="m">اكتب كلمة للبحث.</p>';const R0=[];
+ const cs=(S.u.role=='Employee'?avail(S.u):db.c).filter(c=>nrm(c.t).includes(q)).slice(0,8);
+ cs.forEach(c=>R0.push(`<div class="row" style="cursor:pointer" onclick="S.m='';openC('${c.id}')"><span>📚 ${E(c.t)}</span><span class="m">دورة</span></div>`));
+ VIDS.filter(v=>nrm(v.t).includes(q)).slice(0,8).forEach(v=>R0.push(`<div class="row" style="cursor:pointer" onclick="S.m='';playVid('${v.k}')"><span>🎬 ${E(v.t)}</span><span class="m">فيديو</span></div>`));
+ DICT.forEach(([g,ic,ts])=>ts.filter(t=>nrm(t[0]+' '+t[1]).includes(q)).slice(0,6).forEach(t=>R0.push(`<div class="row" style="cursor:pointer;display:block;text-align:right" onclick="S.m='';S.dq='${E(t[0]).replace(/'/g,'')}';openDict()"><span>📖 <b>${E(t[0])}</b></span><div class="m" style="font-size:12.5px">${E(t[1])}</div></div>`)));
+ const pages=[['الكالندر','cal','📅'],['الدليل الوظيفي','guide','🧭'],['المنتور','ment','💡'],['خريطة العمليات الفنية','vid','🗓️'],['قاموس مصطلحات النخيل','dict','📖']].filter(p=>nrm(p[0]).includes(q));
+ pages.forEach(p=>R0.push(`<div class="row" style="cursor:pointer" onclick="S.m='';${p[1]=='dict'?'openDict()':S.u.role=='Employee'?`goEmpTab('${p[1]}')`:`S.tab='${p[1]}';R()`}"><span>${p[2]} ${p[0]}</span><span class="m">صفحة</span></div>`));
+ return R0.join('')||'<p class="m">مفيش نتايج.</p>'}
+
 function seasonMapH(){const MO=['ينا','فبر','مار','أبر','ماي','يون','يول','أغس','سبت','أكت','نوف','ديس'];
 const O=[{m:[0],t:'التقليم والتسميد العضوي',mt:'يناير',i:'✂️',k:'#7fb069',d:'إزالة السعف اليابس وتنظيف النخلة، وإضافة السماد العضوي للموسم الجديد.'},
 {m:[1],t:'ظهور الطلع وتجهيز اللقاح',mt:'فبراير',i:'🌼',k:'#c9a227',d:'متابعة خروج الطلع، وتجهيز حبوب اللقاح من الذكور.'},
@@ -1306,7 +1374,7 @@ function vidH(){const f=S.vc||'all',cats=VCATS.filter(c=>f=='all'||f==c[0]);
  return lHero('فيديوهات تدريبية','مراجعة سريعة في أقل من دقيقة · '+VIDS.length+' فيديوهات')+
  `<div class="tabs vx-tabs"><button class="${f=='all'?'on':''}" onclick="S.vc='all';R()">الكل</button>${VCATS.map(c=>`<button class="${f==c[0]?'on':''}" onclick="S.vc='${c[0]}';R()">${c[1]}</button>`).join('')}</div>`+
  (f=='all'?recapH():'')+
- cats.map(c=>{const vs=VIDS.filter(v=>v.c==c[0]);return (c[0]=='t'?seasonMapH():'')+`<section class="vx-sec"><h3 class="section-title vx-h"><span>${c[2]}</span>${c[3]||c[1]}<small>${vs.length} ${vs.length>2?'فيديوهات':'فيديو'}</small></h3><div class="vx-grid">${vs.map(vxCard).join('')}</div></section>`}).join('')}
+ cats.map(c=>{const vs=VIDS.filter(v=>v.c==c[0]);return (c[0]=='t'?dictCardH()+seasonMapH():'')+`<section class="vx-sec"><h3 class="section-title vx-h"><span>${c[2]}</span>${c[3]||c[1]}<small>${vs.length} ${vs.length>2?'فيديوهات':'فيديو'}</small></h3><div class="vx-grid">${vs.map(vxCard).join('')}</div></section>`}).join('')}
 function playVid(k){const v=[RECAP,...VIDS].find(x=>x.k==k);if(!v)return;S.m=`<div class="modal vx-m" onclick="if(event.target==this){S.m='';R()}"><div class="vx-box"><div class="lx-pvh"><b>${E(v.t)}</b><button class="ib" onclick="S.m='';R()" aria-label="إغلاق">✕</button></div><video controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false" src="vid/${k}.mp4" poster="vid/${k}.jpg" controls autoplay playsinline preload="metadata"></video></div></div>`;R()}
 
 
